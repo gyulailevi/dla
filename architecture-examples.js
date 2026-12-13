@@ -36,6 +36,43 @@ export const exampleGroups = [
         }
       },
       {
+        "title": "Nemzetközi példák · Épülettömeg",
+        "method": {
+          "name": "Eclipse Campus",
+          "place": "Düsseldorf · UNStudio, HPP Architects",
+          "image": "deck-eclipse",
+          "alt": "Az Eclipse Campus irodatornya és homlokzati tagolása Düsseldorfban",
+          "text": "A háromszögű telekhez igazodó irodatorony átriumai spirálisan haladnak felfelé. A közösségi terek helye a homlokzat tagolásában is megjelenik.",
+          "sources": [
+            [
+              "UNStudio · Projektleírás",
+              "https://www.unstudio.com/projects/further/eclipse/"
+            ],
+            [
+              "HPP · Az átriumok és a homlokzat kapcsolata",
+              "https://www.hpp.com/en/news/brought-to-life-the-vertical-office-campus-eclipse-1/"
+            ]
+          ]
+        },
+        "style": {
+          "name": "BEEAH székház",
+          "place": "Sharjah · Zaha Hadid Architects",
+          "image": "deck-overview-beeah",
+          "alt": "A BEEAH székház dűneszerű együttese felülnézetből",
+          "text": "A sivatagi dűnékre utaló tömegeket összefüggő felületek kapcsolják össze. A folytonos forma egyszerre ad karaktert az épületnek és kapcsolódik a helyi tájhoz, illetve az éghajlati feltételekhez.",
+          "sources": [
+            [
+              "BEEAH · Projektbemutató",
+              "https://beeahgroup.com/services/real-estate/beeah-headquarters/"
+            ]
+          ],
+          "credit": [
+            "Lindner Group · Projektfotó",
+            "https://www.lindner-group.com/en/references/headquarters-of-the-beeah-group"
+          ]
+        }
+      },
+      {
         "title": "Hazai és nemzetközi példák · Homlokzati tagolás",
         "method": {
           "name": "Richter Gedeon központi székház",
@@ -166,9 +203,9 @@ export const exampleGroups = [
         "style": {
           "name": "BEEAH székház",
           "place": "Sharjah · Zaha Hadid Architects",
-          "image": "deck-overview-beeah",
-          "alt": "A BEEAH székház dűneszerű együttese felülnézetből",
-          "text": "A sivatagi dűnékre utaló tömegeket összefüggő felületek kapcsolják össze. A folytonos forma egyszerre ad karaktert az épületnek és kapcsolódik a helyi tájhoz, illetve az éghajlati feltételekhez.",
+          "image": "deck-beeah-helyszinrajz",
+          "alt": "A BEEAH székház helyszínrajza északjellel, léptékkel és jelmagyarázattal",
+          "text": "A helyszínrajzon a dűneszerű főépületet ívelt közlekedési vonalak, udvarok és vízfelületek veszik körül. Az épület és a táj ugyanazt a folytonos formai rendet követi.",
           "sources": [
             [
               "BEEAH · Projektbemutató",
@@ -176,8 +213,8 @@ export const exampleGroups = [
             ]
           ],
           "credit": [
-            "Lindner Group · Projektfotó",
-            "https://www.lindner-group.com/en/references/headquarters-of-the-beeah-group"
+            "Zaha Hadid Architects · Helyszínrajz",
+            "https://cdn.archilovers.com/projects/dcbf651a-2cfd-44ff-9307-06b432b3c04b.pdf"
           ]
         }
       },
