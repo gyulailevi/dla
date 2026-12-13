@@ -1,3 +1,4 @@
+import { exampleGroups } from "./architecture-examples.js";
 import { bibliography } from "./literature.js";
 import { projectGuide, reviews, thesisGuide } from './editorial.js';
 
@@ -165,7 +166,7 @@ function overview(){
  <section class="spread paper"><h2>Műhelyvita</h2><div><p>A két opponensi vélemény, a szerző válaszai és az értekezés kapcsolódó módosításai.</p><a class="jump" href="#/opponenciak">Opponenciák és válaszok →</a></div></section>`;
 }
 const chapters=[
- ['bevezeto','Bevezető','A kutatási probléma, a három hipotézis és a módszer stiláris szerepe nemzetközi példákon.'],
+ ['bevezeto','Bevezető','A kutatási probléma, a három hipotézis és a módszer stiláris szerepe hazai és nemzetközi példákon.'],
  ['fogalmak','Alapfogalmak','A parametrikus, algoritmikus és generatív tervezés kapcsolata. Formakísérletek és oktatási gyakorlat.'],
  ['modszer','Vizsgálati módszer','Négy saját építészeti munka összehasonlítása a paraméter-térkép hét szempontja alapján.'],
  ['tezisek','Tézisek','Az öt állítás építészeti alátámasztása és a Jedlik-aula tervezési folyamata.'],
@@ -218,36 +219,26 @@ function modellingExamples() {
   </div>`;
 }
 
-function internationalExamples() {
-  const comparisons = [
-    ['Külső · Tömegformálás', [
-      ['eclipse', 'Parametrikus módszer', 'Eclipse Campus, Düsseldorf · UNStudio és HPP Architects, 2023',
-        'A modell a funkciók és a közlekedés kapcsolatát szervezte. A derékszögű tömeghez differenciált homlokzati rendszer társul.'],
-      ['beeah', 'Parametricizmus', 'Bee’ah székház, Sharjah · Zaha Hadid Architects, 2022',
-        'A dűnéket idéző, egymásba olvadó tömegeket a formai folytonosság igénye és a környezeti feltételek együtt alakították.']
-    ]],
-    ['Belső tér', [
-      ['kings-interior', 'Szerkezeti fókusz', 'King’s Cross, London · John McAslan + Partners, 2012',
-        'A csarnok átlós rácsszerkezetű héját a fesztáv, a támaszok helye és a történeti épülettől való elválasztás határozta meg.'],
-      ['galaxy-interior', 'Stiláris program', 'Galaxy SOHO, Peking · Zaha Hadid Architects, 2012',
-        'Az egymásba olvadó szintek, a hidak és az ívelt felületek egységes stiláris programot követnek.']
-    ]],
-    ['Telepítés', [
-      ['kings-plan', 'Illeszkedés a meglévő beépítéshez', 'King’s Cross · Alaprajz',
-        'A félkör alaprajzú csarnok a történeti pályaudvarépületek és az utasforgalom közé illeszkedik.'],
-      ['beeah-site', 'Formai folytonosság', 'Bee’ah székház · Telepítés',
-        'A dűnéket idéző folytonos formanyelv az épület telepítésében és a tájépítészetben is megjelenik.']
-    ]]
-  ];
-  return `<section class="intro-comparisons"><h2>Nemzetközi példák</h2>
-    ${comparisons.map(([title, examples]) => `<section class="intro-comparison">
-      <h3>${tag(title)}</h3>
-      <div class="intro-cases">
-        ${examples.map(([file, label, caption, description]) => `<article class="intro-case">
-          ${plate('deck-'+file, caption, caption)}
-          <div><h4>${tag(label)}</h4><p>${tag(description)}</p></div>
-        </article>`).join('')}
-      </div>
+function architectureExamples() {
+  const reference = ([label, url]) => `<a href="${tag(url)}" target="_blank" rel="noopener noreferrer">${tag(label)} ↗</a>`;
+  const example = ({name, place, image, alt, text, sources, credit}, label) => `<article class="intro-case">
+    <p class="example-kind">${tag(label)}</p>
+    <figure class="plate"><a href="/${image}.webp" target="_blank" rel="noopener">
+      <img src="/${image}.webp" alt="${tag(alt)}" loading="lazy"></a>
+      ${credit ? `<figcaption>${reference(credit)}${credit[2] ? ' · '+reference(['Licenc',credit[2]]) : ''}</figcaption>` : ''}
+    </figure>
+    <div><h5>${tag(name)}</h5><p class="source">${tag(place)}</p><p>${tag(text)}</p>
+      <ul class="example-sources">${sources.map(source => '<li>'+reference(source)+'</li>').join('')}</ul></div>
+  </article>`;
+
+  return `<section class="intro-comparisons" id="epiteszeti-peldak"><h2>Építészeti példák</h2>
+    ${exampleGroups.map(({category, pairs}) => `<section class="intro-comparison">
+      <h3>${tag(category)}</h3>
+      ${pairs.map(({title, method, style}) => `<section class="example-category">
+        <h4>${tag(title)}</h4><div class="intro-cases">
+          ${example(method, 'Parametrikus tervezési módszer')}
+          ${example(style, 'Parametricizmus · stiláris olvasat')}
+        </div></section>`).join('')}
     </section>`).join('')}
   </section>`;
 }
@@ -256,7 +247,7 @@ function guideView(){
  return chapterHead(0,'A kutatás kiindulópontja az építészeti forma és az azt létrehozó tervezési folyamat kapcsolata. A négy esettanulmány elemzését három hipotézis vezeti.')+
  topic('Kiinduló hipotézisek','1. A parametrikus tervezés és a parametricizmus szerepe a tervezési döntések alapján elkülöníthető.','2. A parametrikus módszer eltérő stiláris célok megvalósítására is alkalmas.','3. A módszer lehetőséget ad a hely fizikai, történeti és kulturális adottságainak építészeti értelmezésére.')+
  topic('Módszer és stílus','A <strong>parametrikus tervezés</strong> a geometriai elemeket változókkal és a közöttük meghatározott kapcsolatokkal írja le.','A <strong>parametricizmus</strong> Patrik Schumacher építészeti programja. Formai és térszervezési elvei közé tartozik a folytonosság és a fokozatos átmenet.','A módszer és a stiláris program egy projekten belül is érvényesülhet. Szerepük a tervezési folyamat elemzésével különíthető el.')+
- internationalExamples()+
+ architectureExamples()+
  topic('A kutatás önálló hozzájárulása','A szakirodalomban ismert fogalmi különbséget a kutatás konkrét terveken vizsgálja. Az erre kidolgozott stílusteszt öt jegyet elemez. Ezek a felületek folytonossága, a fokozatos változás, a mezőszerű térszervezés, a rendszerek összehangolása és a jelentéshordozó forma.','Az elemzés minden jegynél elkülöníti a modellben rögzített összefüggések és az előzetes formai döntések szerepét. A kettő együttesen is alakíthatja az eredményt. A modell szabályait is a tervező határozza meg.');
 }
 function concepts(){
@@ -642,7 +633,8 @@ function navigate() {
   draw();
   const point=qs.get('pont');
   const proof=qs.get('bizonyitas');
-  if (route==='fogalmak' && qs.has('formakiserletek')) document.getElementById('formakiserletek')?.scrollIntoView();
+  if (route==='bevezeto' && qs.has('peldak')) document.getElementById('epiteszeti-peldak')?.scrollIntoView();
+  else if (route==='fogalmak' && qs.has('formakiserletek')) document.getElementById('formakiserletek')?.scrollIntoView();
   else if (point||proof) document.getElementById((point?'point-':'proof-')+(point||proof))?.scrollIntoView();
   else window.scrollTo(0,0);
   main.focus({preventScroll:true});
