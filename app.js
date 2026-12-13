@@ -1,4 +1,4 @@
-import { exampleGroups } from "./architecture-examples.js";
+import { exampleGroups } from "./architecture-examples.js?v=6e71ae8";
 import { bibliography } from "./literature.js";
 import { projectGuide, reviews, thesisGuide } from './editorial.js';
 
@@ -175,7 +175,7 @@ const chapters=[
 function topic(title,...paras){
  return '<section class="topic"><h2>'+title+'</h2><div>'+paras.map(p=>'<p>'+p+'</p>').join('')+'</div></section>';
 }
-function chapterHead(i,text){return heading('0'+(i+1)+' / 05',chapters[i][1],text)}
+function chapterHead(i,text,actions=''){return heading('0'+(i+1)+' / 05',chapters[i][1],text,actions)}
 const slideStarts = [1, 9, 14, 17, 23];
 const chapterViews = [guideView, concepts, method, argumentsView, results];
 
@@ -244,7 +244,7 @@ function architectureExamples() {
 }
 
 function guideView(){
- return chapterHead(0,'A kutatás kiindulópontja az építészeti forma és az azt létrehozó tervezési folyamat kapcsolata. A négy esettanulmány elemzését három hipotézis vezeti.')+
+ return chapterHead(0,'A kutatás kiindulópontja az építészeti forma és az azt létrehozó tervezési folyamat kapcsolata. A négy esettanulmány elemzését három hipotézis vezeti.',link('Építészeti példák ↓','#/bevezeto?peldak'))+
  topic('Kiinduló hipotézisek','1. A parametrikus tervezés és a parametricizmus szerepe a tervezési döntések alapján elkülöníthető.','2. A parametrikus módszer eltérő stiláris célok megvalósítására is alkalmas.','3. A módszer lehetőséget ad a hely fizikai, történeti és kulturális adottságainak építészeti értelmezésére.')+
  topic('Módszer és stílus','A <strong>parametrikus tervezés</strong> a geometriai elemeket változókkal és a közöttük meghatározott kapcsolatokkal írja le.','A <strong>parametricizmus</strong> Patrik Schumacher építészeti programja. Formai és térszervezési elvei közé tartozik a folytonosság és a fokozatos átmenet.','A módszer és a stiláris program egy projekten belül is érvényesülhet. Szerepük a tervezési folyamat elemzésével különíthető el.')+
  architectureExamples()+
