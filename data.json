@@ -1,0 +1,1159 @@
+{
+  "theses": [
+    {
+      "id": "t1",
+      "number": 1,
+      "title": "A formai jegyek vizsgálati módszere",
+      "summary": "A paraméter-térkép stílustesztje a formai jegyek eredetét vizsgálja. Elkülöníti a modell összefüggéseiből levezethető, az előzetes formai szándékból eredő és a vegyes eredetű jegyeket.",
+      "text": "A parametrikus tervezés és a parametricizmus szakirodalomban ismert fogalmi különbsége a tervezési gyakorlatban a formai jegyek eredetének vizsgálatával operacionalizálható. Az általam kidolgozott paraméter-térkép stílustesztje lehetővé teszi a paraméterek közötti relációkból levezethető, az előzetes tervezői és stiláris döntésekből származó, valamint a vegyes eredetű formai jegyek elkülönítését. A módszer alkalmazhatóságát négy saját építészeti esettanulmány és a tudatosan parametricista kiindulópontú Tabán-kísérlet összevetése támasztja alá.",
+      "source": "Javított DLA-értekezés, 9.2. alfejezet",
+      "revision": 0
+    },
+    {
+      "id": "t2",
+      "number": 2,
+      "title": "Paraméterválasztás és tervezői értékrend",
+      "summary": "A parametrikus módszer többféle építészeti stílusban alkalmazható. Az adott modellben a paraméterek kiválasztása, rangsora és kapcsolatrendszere a tervező értékrendjét tükrözi.",
+      "text": "A parametrikus módszertan stiláris nyitottsága nem jelenti az adott parametrikus modell értéksemlegességét. A paraméterek kiválasztása, hierarchiája és relációs rendszere az építészeti értékrend egyik meghatározó rögzítési szintje. A vizsgált esettanulmányokban a mérhető paraméterek dominanciája mellett a helyi, történeti, perceptuális és közösségi minőségek tudatos integrálása biztosítja a parametrikus módszertan kontextusérzékeny alkalmazásának lehetőségét. A létrejövő építészeti karaktert ezért nem önmagában a parametrikus eszközhasználat, hanem az annak alapjául szolgáló tervezői értékrend is meghatározza.",
+      "source": "Javított DLA-értekezés, 9.2. alfejezet",
+      "revision": 0
+    },
+    {
+      "id": "t3",
+      "number": 3,
+      "title": "A helyi identitás szerepe",
+      "summary": "A hely fizikai adottságai mérhető adatokként épülhetnek be a modellbe. A történeti és kulturális örökség építészeti szerepét a tervező értelmezése határozza meg.",
+      "text": "A parametrikus tervezés a parametricizmus stiláris programjától függetlenül is alkalmazható a helyspecifikus építészeti identitás kialakítására. A hely fizikai adottságai mérhető adatokként és relációkként formalizálhatók, míg a történeti, kulturális és közösségi tartalmak integrációja elsősorban a tervező értelmezésén és azok geometriai, térbeli vagy anyagi szabályokká történő alakításán keresztül valósul meg. A parametrikus módszertan ezért nem helyettesíti a hely értelmezését, hanem annak következetes építészeti érvényesítését támogatja.",
+      "source": "Javított DLA-értekezés, 9.2. alfejezet",
+      "revision": 0
+    },
+    {
+      "id": "t4",
+      "number": 4,
+      "title": "Formai hasonlóság és stiláris azonosság",
+      "summary": "A formai hasonlóság önmagában nem igazolja a közös stiláris szándékot. A fokozatos átmenetek szerkezeti, funkcionális vagy környezeti követelményekből is adódhatnak.",
+      "text": "A parametricista morfológiai jegyek megjelenése önmagában nem igazolja a parametricizmus stiláris programjának jelenlétét. A vizsgált esettanulmányokban a rendszerek integrálása, a gradiensalapú differenciálás és a mezőszerű szervezés funkcionális, szerkezeti és környezeti relációkból is levezethető, míg az ikonikus és jelentéshordozó motívumok tervezői értelmezésekből származnak. A parametrikus módszertan és a parametricizmus elkülönítésének meghatározó szempontja ezért nem a létrejövő geometria vizuális karaktere, hanem a formai jegyek eredete és az azok mögött álló tervezői célrendszer.",
+      "source": "Javított DLA-értekezés, 9.2. alfejezet",
+      "revision": 0
+    },
+    {
+      "id": "t5",
+      "number": 5,
+      "title": "A tervezési koncepció adaptálhatósága",
+      "summary": "A parametrikus modellben a feltételek változásakor is követhetők a tervezési döntések összefüggései. A Jedlik-aula bordázatának geometriai rendje a tartószerkezeti koncepció módosítása után is megmaradt.",
+      "text": "A parametrikus tervezés önálló, a parametricizmus stiláris programjától független építészeti értéke nem a komplex geometria előállításában, hanem a tervezési relációk átlátható, követhető és adaptív kezelésében rejlik. A parametrikus modell építészeti érvényessége a megvalósítás során is vizsgálható, amikor a szabályozási, tűzvédelmi, szerkezeti és gazdasági követelmények új feltételként lépnek be a tervezésbe. A módszertan eredményességét az igazolja, hogy e változó feltételek mellett is képes fenntartani az építészeti koncepció alapvető térbeli, funkcionális és szerkezeti összefüggéseit.",
+      "source": "Javított DLA-értekezés, 9.2. alfejezet",
+      "revision": 0
+    }
+  ],
+  "projects": [
+    {
+      "id": "dbc",
+      "title": "Dél-budai Centrumkórház",
+      "place": "Budapest",
+      "year": "2018",
+      "status": "Meghívásos tervpályázat · 3. díj",
+      "progress": "Dokumentált esettanulmány",
+      "summary": "A dombos terep, a betegellátás és az üzemi logisztika együttesen szervezik a koncepciót.",
+      "notes": "Pályázati koncepció. A megvalósítási és működési teljesítmény a tervből nem ellenőrizhető.",
+      "nextStep": "Készíts összevethető ábrát a kiinduló szintvonalakról, a működési zónákról és a végső tömegről.",
+      "source": "7.3.1. és 13.2. fejezet",
+      "image": "/dbc.webp",
+      "thesisIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ],
+      "points": [
+        {
+          "id": "dbc-p1",
+          "group": "Hely és topográfia",
+          "level": "1",
+          "type": "Mérhető",
+          "name": "Szintvonalak iránya és sűrűsége",
+          "detail": "A terep vonalainak továbbírásából jön létre a sávos tömeg és az áramló alaprajz.",
+          "source": "26–28. kép"
+        },
+        {
+          "id": "dbc-p2",
+          "group": "Hely és topográfia",
+          "level": "2",
+          "type": "Mérhető",
+          "name": "Megközelítési pontok és az M1/M7 tengelye",
+          "detail": "A tömeg iránya és a sürgősségi bejárat helye.",
+          "source": "26. kép"
+        },
+        {
+          "id": "dbc-p3",
+          "group": "Hely és topográfia",
+          "level": "2",
+          "type": "Minőségi",
+          "name": "Kilátás a budai hegyekre",
+          "detail": "Nyitás a panoráma felé, az üvegfelületek elhelyezése.",
+          "source": "29. kép"
+        },
+        {
+          "id": "dbc-p4",
+          "group": "Program és áramlások",
+          "level": "1",
+          "type": "Mérhető",
+          "name": "Egészségügyi funkciómátrix",
+          "detail": "A felnőtt-, gyermek-, oktatási, diagnosztikai és háttérfunkciók egy tömegbe szerveződnek.",
+          "source": ""
+        },
+        {
+          "id": "dbc-p5",
+          "group": "Program és áramlások",
+          "level": "1",
+          "type": "Mérhető",
+          "name": "A működési intenzitás változása",
+          "detail": "A sürgősségi, központi és nyugalmi zóna egymásba rendeződik.",
+          "source": "27. kép"
+        },
+        {
+          "id": "dbc-p6",
+          "group": "Program és áramlások",
+          "level": "2",
+          "type": "Minőségi",
+          "name": "Bővíthetőség és jövőállóság",
+          "detail": "Moduláris belső rend az összefüggő külső burok alatt.",
+          "source": ""
+        },
+        {
+          "id": "dbc-p7",
+          "group": "Geometria és szerkezet",
+          "level": "2",
+          "type": "Mérhető",
+          "name": "Traktusmélység és moduláris raszter",
+          "detail": "Racionális belső szerkezet a szabadabb tömegkontúron belül.",
+          "source": ""
+        },
+        {
+          "id": "dbc-p8",
+          "group": "Környezeti teljesítmény",
+          "level": "2",
+          "type": "Mérhető és minőségi",
+          "name": "Természetes fény a mély traktusokban",
+          "detail": "A traktusmélység és fényigény kijelöli az átriumokat.",
+          "source": "30. kép"
+        },
+        {
+          "id": "dbc-p9",
+          "group": "Környezeti teljesítmény",
+          "level": "3",
+          "type": "Minőségi",
+          "name": "Zöldfelületek és mikroklíma",
+          "detail": "Zöldtetők, teraszok és belső kertek hierarchiája.",
+          "source": "31. kép"
+        },
+        {
+          "id": "dbc-p10",
+          "group": "Percepció és identitás",
+          "level": "2",
+          "type": "Minőségi",
+          "name": "Gyógyulást támogató környezet",
+          "detail": "A fény, a kilátás és a kert a transzparens burokhoz és az átriumokhoz kapcsolódik.",
+          "source": "30. kép"
+        },
+        {
+          "id": "dbc-p11",
+          "group": "Percepció és identitás",
+          "level": "2",
+          "type": "Minőségi",
+          "name": "Kígyó-archetípus mint tájékozódási jel",
+          "detail": "A dombba írt sziluett ikonikus jelentésréteget ad.",
+          "source": "26. kép"
+        },
+        {
+          "id": "dbc-p12",
+          "group": "Megvalósítási korlátok",
+          "level": "3",
+          "type": "Minőségi",
+          "name": "Üzemeltetés és gazdaságosság",
+          "detail": "A költségkerethez igazítás a továbbtervezés feladata lett volna.",
+          "source": ""
+        }
+      ],
+      "evidence": [
+        {
+          "id": "dbc-e1",
+          "thesisId": "t1",
+          "pointIds": [
+            "dbc-p1",
+            "dbc-p5",
+            "dbc-p11"
+          ],
+          "title": "A szintvonal és az ikonikus sziluett",
+          "interpretation": "A sávos szerkesztés a domborzatból és a működési mátrixból levezethető. A kígyó-archetípus a sziluetthez hozzáadott tervezői jelentés.",
+          "status": "Dokumentált",
+          "source": "DLA-kézirat, 7.3.1. és 13.2. fejezet"
+        },
+        {
+          "id": "dbc-e2",
+          "thesisId": "t2",
+          "pointIds": [
+            "dbc-p1",
+            "dbc-p4",
+            "dbc-p5"
+          ],
+          "title": "Három elsődleges bemenet",
+          "interpretation": "A topográfia, a funkciómátrix és a működési intenzitás az első hierarchiaszinten áll. A panoráma és a gyógyulási környezet másodlagos alakító tényező.",
+          "status": "Dokumentált",
+          "source": "DLA-kézirat, 7.3.1. és 13.2. fejezet"
+        },
+        {
+          "id": "dbc-e3",
+          "thesisId": "t3",
+          "pointIds": [
+            "dbc-p1",
+            "dbc-p3",
+            "dbc-p10"
+          ],
+          "title": "A hely közvetlen és perceptuális hatása",
+          "interpretation": "A terep közvetlen geometriai bemenet, a panoráma és a gyógyuláshoz kapcsolt términőség a tervező választásain keresztül érvényesül.",
+          "status": "Dokumentált",
+          "source": "DLA-kézirat, 7.3.1. és 13.2. fejezet"
+        },
+        {
+          "id": "dbc-e4",
+          "thesisId": "t4",
+          "pointIds": [
+            "dbc-p1",
+            "dbc-p4",
+            "dbc-p5",
+            "dbc-p11"
+          ],
+          "title": "Folytonosság és gradiens eredete",
+          "interpretation": "A folytonos sáv a terep, a gradiens a működési intenzitás, az integráció az egészségügyi program leképezése. A kígyómotívum külön formai döntés.",
+          "status": "Dokumentált",
+          "source": "DLA-kézirat, 7.3.1. és 13.2. fejezet"
+        },
+        {
+          "id": "dbc-e5",
+          "thesisId": "t5",
+          "pointIds": [
+            "dbc-p1",
+            "dbc-p5",
+            "dbc-p8",
+            "dbc-p12"
+          ],
+          "title": "A relációk ellenőrzése tervfázisban",
+          "interpretation": "A terep és program hatása követhető. A gazdaságossági és kivitelezési feltételek melletti fennmaradást ez a koncepció nem igazolja.",
+          "status": "Részben alátámasztott",
+          "source": "DLA-kézirat, 7.3.1. és 13.2. fejezet"
+        }
+      ],
+      "revision": 0
+    },
+    {
+      "id": "cmf",
+      "title": "Center for Molecular Fingerprinting",
+      "place": "Budapest · Lágymányos",
+      "year": "2023",
+      "status": "Meghívásos tervpályázat",
+      "progress": "Dokumentált esettanulmány",
+      "summary": "A campus sugaras tengelyei, a laborfunkciók rétegződése és a homlokzat benapozása együtt alakítja az épületet.",
+      "notes": "A lamellák szabálya a koncepcióból levezethető. A számszerű teljesítmény ellenőrzése külön vizsgálat.",
+      "nextStep": "Rögzíts tájolásonként egy bemeneti értéket és a hozzá tartozó lamellaváltozatot.",
+      "source": "7.3.2. és 13.3. fejezet",
+      "image": "/cmf.webp",
+      "thesisIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ],
+      "points": [
+        {
+          "id": "cmf-p1",
+          "group": "Hely és topográfia",
+          "level": "1",
+          "type": "Mérhető",
+          "name": "Sugaras városi tengelyek",
+          "detail": "A környező utcahálózat kijelöli a két íves tömeg elfordítását.",
+          "source": "32. kép"
+        },
+        {
+          "id": "cmf-p2",
+          "group": "Hely és topográfia",
+          "level": "2",
+          "type": "Mérhető",
+          "name": "A szomszédos campusépületek léptéke",
+          "detail": "A tömeg és a magasság a lágymányosi campushoz igazodik.",
+          "source": "32. kép"
+        },
+        {
+          "id": "cmf-p3",
+          "group": "Program és áramlások",
+          "level": "1",
+          "type": "Mérhető",
+          "name": "Vertikális működési rétegződés",
+          "detail": "A biobank és gépészet fölött laborok, majd irodák és közösségi terek helyezkednek el.",
+          "source": ""
+        },
+        {
+          "id": "cmf-p4",
+          "group": "Program és áramlások",
+          "level": "2",
+          "type": "Minőségi",
+          "name": "Kutatási és reprezentációs zóna kapcsolata",
+          "detail": "Üvegezett híd köti össze a két tömeget.",
+          "source": "33. kép"
+        },
+        {
+          "id": "cmf-p5",
+          "group": "Geometria és szerkezet",
+          "level": "2",
+          "type": "Mérhető",
+          "name": "Laborraszter és fesztáv",
+          "detail": "A laborok szabályozott, ismételhető belső szerkezetet kapnak.",
+          "source": ""
+        },
+        {
+          "id": "cmf-p6",
+          "group": "Környezeti teljesítmény",
+          "level": "1",
+          "type": "Mérhető",
+          "name": "Benapozás és homlokzati árnyékolás",
+          "detail": "A tájoláshoz igazodik a lamellák sűrűsége, mélysége és elfordítása.",
+          "source": "34–35. kép"
+        },
+        {
+          "id": "cmf-p7",
+          "group": "Környezeti teljesítmény",
+          "level": "2",
+          "type": "Minőségi",
+          "name": "Belső fény- és légutak",
+          "detail": "A belső kert megnyitja a tömeget.",
+          "source": "36. kép"
+        },
+        {
+          "id": "cmf-p8",
+          "group": "Környezeti teljesítmény",
+          "level": "3",
+          "type": "Minőségi",
+          "name": "Mikroklíma és energiatermelés",
+          "detail": "Vízfelület, zöldtető és napelemek.",
+          "source": "33–34. kép"
+        },
+        {
+          "id": "cmf-p9",
+          "group": "Percepció és identitás",
+          "level": "2",
+          "type": "Minőségi",
+          "name": "Vizuális átjárhatóság",
+          "detail": "A transzparens híd és a belső kert a kutatói működés láthatóvá tételét szolgálja.",
+          "source": "33. kép"
+        },
+        {
+          "id": "cmf-p10",
+          "group": "Megvalósítási korlátok",
+          "level": "2",
+          "type": "Mérhető",
+          "name": "Tisztatéri és biztonsági zónák",
+          "detail": "Zárt, ellenőrzött laborszinteket jelöl ki.",
+          "source": ""
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cmf-e1",
+          "thesisId": "t1",
+          "pointIds": [
+            "cmf-p1",
+            "cmf-p6"
+          ],
+          "title": "A folytonos ív levezethető a telepítésből",
+          "interpretation": "A két tömeg íve a sugaras tengelyrendszerből, a lamellák különbsége a benapozásból adódik. A stílusteszt önálló ikonikus jegyet itt nem azonosít.",
+          "status": "Dokumentált",
+          "source": "DLA-kézirat, 7.3.2. és 13.3. fejezet"
+        },
+        {
+          "id": "cmf-e2",
+          "thesisId": "t2",
+          "pointIds": [
+            "cmf-p1",
+            "cmf-p3",
+            "cmf-p6"
+          ],
+          "title": "A telepítés, a program és a benapozás elsőbbsége",
+          "interpretation": "A három első hierarchiaszintű bemenet mérhető. A kutatás láthatóvá tétele külön tervezői minőségi szempontként érvényesül.",
+          "status": "Dokumentált",
+          "source": "DLA-kézirat, 7.3.2. és 13.3. fejezet"
+        },
+        {
+          "id": "cmf-e3",
+          "thesisId": "t3",
+          "pointIds": [
+            "cmf-p1",
+            "cmf-p2",
+            "cmf-p7",
+            "cmf-p9"
+          ],
+          "title": "A campus rasztere és a térélmény",
+          "interpretation": "A campus tengelyrendje geometriai bemenet. A kert és a víz atmoszférája a kutatói terek értelmezéséhez tartozik.",
+          "status": "Dokumentált",
+          "source": "DLA-kézirat, 7.3.2. és 13.3. fejezet"
+        },
+        {
+          "id": "cmf-e4",
+          "thesisId": "t4",
+          "pointIds": [
+            "cmf-p1",
+            "cmf-p3",
+            "cmf-p6"
+          ],
+          "title": "A homlokzati különbségek eredete",
+          "interpretation": "A helyi benapozás összefügg a lamellaprofil változásával, az emeleti sávok a program metszeti logikáját követik.",
+          "status": "Dokumentált",
+          "source": "DLA-kézirat, 7.3.2. és 13.3. fejezet"
+        },
+        {
+          "id": "cmf-e5",
+          "thesisId": "t5",
+          "pointIds": [
+            "cmf-p5",
+            "cmf-p6",
+            "cmf-p10"
+          ],
+          "title": "Homlokzati teljesítmény változatpróbája",
+          "interpretation": "A koncepció megadja, melyik bemenet módosítja a lamellát. A gyártás, költség és számszerű árnyékolási teljesítmény együtt külön ellenőrzést igényel.",
+          "status": "Hiányzik",
+          "source": "Kutatási feladat a kézirat korlátai alapján"
+        }
+      ],
+      "revision": 0
+    },
+    {
+      "id": "rev",
+      "title": "Tihany–Szántód rév",
+      "place": "Tihany és Szántód",
+      "year": "2025",
+      "status": "Meghívásos ötletpályázat",
+      "progress": "Dokumentált esettanulmány",
+      "summary": "A parti táj, a kompforgalom és a balatoni modern héjszerkezetek öröksége különböző módon alakítja a fedést.",
+      "notes": "A fesztáv és a héj aránya tapasztalati becslésen alapult. Statikai számítás az ötletpályázathoz nem készült.",
+      "nextStep": "Vesd össze a két kikötő azonos léptékű metszetét és jelöld be a történeti előképből eredő döntéseket.",
+      "source": "7.3.3. és 13.4. fejezet",
+      "image": "/rev.webp",
+      "thesisIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ],
+      "points": [
+        {
+          "id": "rev-p1",
+          "group": "Hely és topográfia",
+          "level": "1",
+          "type": "Mérhető",
+          "name": "Part menti terepszint-különbségek",
+          "detail": "A peronok, a rámpák és a fedés alapvonala igazodik a parti szintekhez.",
+          "source": "37. kép"
+        },
+        {
+          "id": "rev-p2",
+          "group": "Hely és topográfia",
+          "level": "1",
+          "type": "Minőségi",
+          "name": "Vízfelület és a nádas léptéke",
+          "detail": "A tömeg magasságát és horizontális jellegét irányítja.",
+          "source": "39. kép"
+        },
+        {
+          "id": "rev-p3",
+          "group": "Program és áramlások",
+          "level": "1",
+          "type": "Mérhető",
+          "name": "A gépjárműforgalom iránya",
+          "detail": "A forgalmi irányokat követi a raszter és a tető íve.",
+          "source": "38. kép"
+        },
+        {
+          "id": "rev-p4",
+          "group": "Program és áramlások",
+          "level": "1",
+          "type": "Mérhető",
+          "name": "Gyalogos- és járműforgalom szétválasztása",
+          "detail": "A héj alatt védett gyalogos zónák jönnek létre.",
+          "source": "40. kép"
+        },
+        {
+          "id": "rev-p5",
+          "group": "Program és áramlások",
+          "level": "2",
+          "type": "Minőségi",
+          "name": "Szezonális várakozás",
+          "detail": "A várók a víz felé nyílnak.",
+          "source": "39. kép"
+        },
+        {
+          "id": "rev-p6",
+          "group": "Geometria és szerkezet",
+          "level": "2",
+          "type": "Mérhető",
+          "name": "A héj fesztávja",
+          "detail": "A héjívek és a támaszpontok helyét befolyásolja.",
+          "source": "40. kép"
+        },
+        {
+          "id": "rev-p7",
+          "group": "Környezeti teljesítmény",
+          "level": "2",
+          "type": "Mérhető és minőségi",
+          "name": "Benapozási viszonyok",
+          "detail": "A héj kinyúlása árnyékolt várókat alakít ki.",
+          "source": "41. kép"
+        },
+        {
+          "id": "rev-p8",
+          "group": "Percepció és identitás",
+          "level": "2",
+          "type": "Minőségi",
+          "name": "Látványtengelyek a tóra és a félszigetre",
+          "detail": "Az átlátások a nyílásokhoz és a héj emelkedéséhez kapcsolódnak.",
+          "source": "41. kép"
+        },
+        {
+          "id": "rev-p9",
+          "group": "Percepció és identitás",
+          "level": "1",
+          "type": "Minőségi",
+          "name": "Dianóczky héjai és a tihanyi körépület",
+          "detail": "A meglévő héjtípus és anyaghasználat tervezői értelmezése. Szántódon fa, Tihanyban kő.",
+          "source": "37–38. kép"
+        },
+        {
+          "id": "rev-p10",
+          "group": "Percepció és identitás",
+          "level": "2",
+          "type": "Minőségi",
+          "name": "Emberléptékű arányrendszer",
+          "detail": "A parti építmények visszafogott térfogata.",
+          "source": ""
+        }
+      ],
+      "evidence": [
+        {
+          "id": "rev-e1",
+          "thesisId": "t1",
+          "pointIds": [
+            "rev-p3",
+            "rev-p6",
+            "rev-p9"
+          ],
+          "title": "A fedés íve és a vitorla jelentése",
+          "interpretation": "A fedés geometriájához a forgalmi irányok és a fesztáv rendelhetők. A vitorla és a kapu motívuma tervezői jelentésadás.",
+          "status": "Dokumentált",
+          "source": "DLA-kézirat, 7.3.3. és 13.4. fejezet"
+        },
+        {
+          "id": "rev-e2",
+          "thesisId": "t2",
+          "pointIds": [
+            "rev-p1",
+            "rev-p2",
+            "rev-p3",
+            "rev-p4",
+            "rev-p9"
+          ],
+          "title": "Minőségi szempontok az első szinten",
+          "interpretation": "A nádas léptéke és a történeti héjelőképek az első szinten szerepelnek a mérhető terep- és forgalmi adatokkal együtt.",
+          "status": "Dokumentált",
+          "source": "DLA-kézirat, 7.3.3. és 13.4. fejezet"
+        },
+        {
+          "id": "rev-e3",
+          "thesisId": "t3",
+          "pointIds": [
+            "rev-p1",
+            "rev-p2",
+            "rev-p9"
+          ],
+          "title": "A történeti előkép tervezői fordítása",
+          "interpretation": "A szintek közvetlenül igazítják a peronokat. A Dianóczky-féle váró az anyag, a héjtípus és a meglévő épülettől tartott távolság döntéseiben jelenik meg.",
+          "status": "Dokumentált",
+          "source": "DLA-kézirat, 7.3.3. és 13.4. fejezet"
+        },
+        {
+          "id": "rev-e4",
+          "thesisId": "t4",
+          "pointIds": [
+            "rev-p3",
+            "rev-p4",
+            "rev-p6",
+            "rev-p9"
+          ],
+          "title": "Forgalmi integráció és formai motívum",
+          "interpretation": "A közös héj a közlekedési és várakozási használatot integrálja. A kapu és a vitorla tervezői választás.",
+          "status": "Dokumentált",
+          "source": "DLA-kézirat, 7.3.3. és 13.4. fejezet"
+        },
+        {
+          "id": "rev-e5",
+          "thesisId": "t5",
+          "pointIds": [
+            "rev-p3",
+            "rev-p6",
+            "rev-p7"
+          ],
+          "title": "Fesztáv, héjvastagság és megvalósíthatóság",
+          "interpretation": "A paramétertérkép rögzíti a kapcsolatot, de az ötletpályázati arányszabályt statikai számítás nem ellenőrizte.",
+          "status": "Hiányzik",
+          "source": "Kutatási feladat a kézirat korlátai alapján"
+        }
+      ],
+      "revision": 0
+    },
+    {
+      "id": "jedlik",
+      "title": "Jedlik Ányos Gimnázium bővítése",
+      "place": "Budapest · Csepel",
+      "year": "2018–2023",
+      "status": "Megvalósult · 2023",
+      "progress": "Dokumentált esettanulmány",
+      "summary": "A központi aula bordázott héja a meglévő tengelyrendet, a közösségi programot, a nagy fesztávot és a természetes fényt kapcsolja össze.",
+      "notes": "A kézirat informális pedagógusi és intézményvezetői visszajelzést dokumentál. Az aula formája és bordázata összevethető a koncepció és a megvalósulás között.",
+      "nextStep": "Kapcsold össze a korai render, a kiviteli metszet és a megvalósult tér fotóját. Tervezd meg az előtte–utána használói vizsgálatot.",
+      "source": "7.3.4., 8. és 13.5. fejezet",
+      "image": "/jedlik.webp",
+      "thesisIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ],
+      "points": [
+        {
+          "id": "jedlik-p1",
+          "group": "Hely és topográfia",
+          "level": "1",
+          "type": "Mérhető",
+          "name": "A meglévő épület tengelyrendje",
+          "detail": "Az aula főtengelye a meglévő épülethez igazodik.",
+          "source": "42. kép"
+        },
+        {
+          "id": "jedlik-p2",
+          "group": "Program és áramlások",
+          "level": "1",
+          "type": "Mérhető",
+          "name": "Közösségi és oktatási program",
+          "detail": "Az 1200 fős aula központi térmag, amelyhez az iskola új funkciói kapcsolódnak.",
+          "source": "42–43. kép"
+        },
+        {
+          "id": "jedlik-p3",
+          "group": "Program és áramlások",
+          "level": "2",
+          "type": "Minőségi",
+          "name": "Napi áramlások és átmeneti zónák",
+          "detail": "Kiszélesedések, mozgatható növényszigetek és rugalmas berendezés.",
+          "source": "54–55. kép"
+        },
+        {
+          "id": "jedlik-p4",
+          "group": "Geometria és szerkezet",
+          "level": "1",
+          "type": "Minőségi",
+          "name": "Téridő-görbület mint kiinduló analógia",
+          "detail": "A tervezői metafora homorú, boltozatszerű referenciafelületet ad.",
+          "source": "44–45. kép"
+        },
+        {
+          "id": "jedlik-p5",
+          "group": "Geometria és szerkezet",
+          "level": "1",
+          "type": "Mérhető",
+          "name": "Fesztáv a tartófalak és pillérek között",
+          "detail": "A nagy közösségi tér belső alátámasztás nélkül fedhető.",
+          "source": "49. kép"
+        },
+        {
+          "id": "jedlik-p6",
+          "group": "Geometria és szerkezet",
+          "level": "1",
+          "type": "Mérhető",
+          "name": "Az átlós raszter pontkiosztása",
+          "detail": "A szeletelés sűrűsége kijelöli a bordák számát, helyét és ritmusát.",
+          "source": "47–51. kép"
+        },
+        {
+          "id": "jedlik-p7",
+          "group": "Geometria és szerkezet",
+          "level": "2",
+          "type": "Mérhető",
+          "name": "Profilméret és szerkezeti vastagság",
+          "detail": "A borda keresztmetszete a méretezéssel pontosodik.",
+          "source": "52. kép"
+        },
+        {
+          "id": "jedlik-p8",
+          "group": "Geometria és szerkezet",
+          "level": "2",
+          "type": "Mérhető",
+          "name": "Az emeleti összekötő folyosó oszlopsora",
+          "detail": "A folyosó vasbeton oszloprendje a héj logikájához igazodik.",
+          "source": ""
+        },
+        {
+          "id": "jedlik-p9",
+          "group": "Környezeti teljesítmény",
+          "level": "1",
+          "type": "Mérhető",
+          "name": "Bevilágítás és nyílásarány",
+          "detail": "A felülvilágító, az üveg és a titáncink felületaránya a fényigényt követi.",
+          "source": "53. kép"
+        },
+        {
+          "id": "jedlik-p10",
+          "group": "Környezeti teljesítmény",
+          "level": "2",
+          "type": "Minőségi",
+          "name": "Túlmelegedés és káprázás",
+          "detail": "Árnyékoló panelek és homlokzati falamellák, szimulációs ellenőrzéssel.",
+          "source": "57. kép"
+        },
+        {
+          "id": "jedlik-p11",
+          "group": "Környezeti teljesítmény",
+          "level": "3",
+          "type": "Minőségi",
+          "name": "Energia és mikroklíma",
+          "detail": "Napkollektor, extenzív zöldtető és vízfelületes udvar.",
+          "source": ""
+        },
+        {
+          "id": "jedlik-p12",
+          "group": "Percepció és identitás",
+          "level": "2",
+          "type": "Minőségi",
+          "name": "A fény térszervező szerepe",
+          "detail": "A bordázat és a megvilágítás fény-árnyék ritmust hoz létre.",
+          "source": "59–64. kép"
+        },
+        {
+          "id": "jedlik-p13",
+          "group": "Percepció és identitás",
+          "level": "2",
+          "type": "Minőségi",
+          "name": "Jedlik Ányos fizikusi öröksége",
+          "detail": "A kiinduló felület analógiájának értelmezési rétege.",
+          "source": "44. kép"
+        },
+        {
+          "id": "jedlik-p14",
+          "group": "Megvalósítási korlátok",
+          "level": "1",
+          "type": "Mérhető",
+          "name": "Tűzvédelem és a sprinkler költsége",
+          "detail": "Az utólagos feltételek miatt az eredeti fa teherhordó szerkezet kikerült.",
+          "source": "59–64. kép"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "jedlik-e1",
+          "thesisId": "t1",
+          "pointIds": [
+            "jedlik-p4",
+            "jedlik-p5",
+            "jedlik-p6",
+            "jedlik-p9"
+          ],
+          "title": "A héj metaforája és a bordák szabálya",
+          "interpretation": "A téridő-analógia a kiinduló felület szándéka. A bordák száma, helye és a megvilágítás az ellenőrizhető geometriai és környezeti bemenetekből ered.",
+          "status": "Dokumentált",
+          "source": "DLA-kézirat, 7.3.4., 8. és 13.5. fejezet"
+        },
+        {
+          "id": "jedlik-e2",
+          "thesisId": "t2",
+          "pointIds": [
+            "jedlik-p1",
+            "jedlik-p2",
+            "jedlik-p4",
+            "jedlik-p6",
+            "jedlik-p9",
+            "jedlik-p14"
+          ],
+          "title": "Mérhető szempontok és tervezői értékrend",
+          "interpretation": "Az aula térmag szerepe, a meglévő tengely, a raszter és a fényigény egyaránt hat a formára. A szerkezetre utólag a tűzvédelem és a költség is hatott.",
+          "status": "Dokumentált",
+          "source": "DLA-kézirat, 7.3.4., 8. és 13.5. fejezet"
+        },
+        {
+          "id": "jedlik-e3",
+          "thesisId": "t3",
+          "pointIds": [
+            "jedlik-p1",
+            "jedlik-p2",
+            "jedlik-p12",
+            "jedlik-p13"
+          ],
+          "title": "Tengelyrend és közösségi identitás",
+          "interpretation": "A meglévő tengely geometriai feltétel. Az iskola közösségi értékét és a névadó örökségét a térszervezés és a kiinduló felület tervezői értelmezése hordozza.",
+          "status": "Dokumentált",
+          "source": "DLA-kézirat, 7.3.4., 8. és 13.5. fejezet"
+        },
+        {
+          "id": "jedlik-e4",
+          "thesisId": "t3",
+          "pointIds": [
+            "jedlik-p2",
+            "jedlik-p3",
+            "jedlik-p12"
+          ],
+          "title": "A közösségi tér használói értékelése",
+          "interpretation": "A pedagógusok és a vezetés visszajelzése kvalitatív jelzés. A korábbi és a jelenlegi állapot rendszeres összevetése további kutatás.",
+          "status": "Hiányzik",
+          "source": "Kutatási feladat a kézirat korlátai alapján"
+        },
+        {
+          "id": "jedlik-e5",
+          "thesisId": "t4",
+          "pointIds": [
+            "jedlik-p4",
+            "jedlik-p6",
+            "jedlik-p9",
+            "jedlik-p12"
+          ],
+          "title": "A bordázat és a héj mint jel",
+          "interpretation": "A bordaritmus a raszterből, a szerkezeti és fényrendszer integrációja a tervezési relációkból következik. A héj jelképi rétege a téridő-analógiához kapcsolódik.",
+          "status": "Dokumentált",
+          "source": "DLA-kézirat, 7.3.4., 8. és 13.5. fejezet"
+        },
+        {
+          "id": "jedlik-e6",
+          "thesisId": "t5",
+          "pointIds": [
+            "jedlik-p5",
+            "jedlik-p6",
+            "jedlik-p9",
+            "jedlik-p14"
+          ],
+          "title": "A megvalósult bordázat és az utólagos kényszerek",
+          "interpretation": "A tűzvédelem és a költség módosította a teherhordást. A bordázat geometriája és a fénykoncepció a megvalósulásban is felismerhető.",
+          "status": "Dokumentált",
+          "source": "DLA-kézirat, 7.3.4., 8. és 13.5. fejezet"
+        }
+      ],
+      "revision": 0
+    },
+    {
+      "id": "taban",
+      "title": "Tabán-kísérlet",
+      "place": "Budapest · Tabán",
+      "year": "2017",
+      "status": "Tervezési kísérlet",
+      "progress": "Dokumentált esettanulmány",
+      "summary": "Saját ellenpélda, amelyben a tervezés előzetes stiláris szándékból indult.",
+      "notes": "A kézirat a négy részletes esettanulmány mellett ellenpéldaként tárgyalja.",
+      "nextStep": "Rögzítsd a kiinduló formaváltozatot és jelöld be azokat a lépéseket, amelyek közvetlenül a stíluscélhoz kapcsolódnak.",
+      "source": "4.1. és 9.2. fejezet",
+      "image": "/deck-taban-szines.webp",
+      "thesisIds": [
+        "t1",
+        "t4"
+      ],
+      "points": [
+        {
+          "id": "taban-p1",
+          "group": "Percepció és identitás",
+          "level": "1",
+          "type": "Minőségi",
+          "name": "Előzetesen választott parametricista formanyelv",
+          "detail": "A koncepció igazodik az előzetesen választott stiláris szándékhoz.",
+          "source": "DLA-prezentáció, 13. dia"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "taban-e1",
+          "thesisId": "t1",
+          "pointIds": [
+            "taban-p1"
+          ],
+          "title": "A stílusból induló tervezés ellenpéldája",
+          "interpretation": "Az előzetes formai szándék irányította a tervezést. Ez a fordított sorrend teszi láthatóvá a stílusteszt megkülönböztető szerepét.",
+          "status": "Dokumentált",
+          "source": "DLA-kézirat, 4.1. és 9.2. fejezet"
+        },
+        {
+          "id": "taban-e2",
+          "thesisId": "t4",
+          "pointIds": [
+            "taban-p1"
+          ],
+          "title": "A formai szándék megelőzi a levezetést",
+          "interpretation": "Az ellenpélda azt vizsgálja, milyen esetben áll tényleges stílusprogram a folytonos formanyelv mögött.",
+          "status": "Dokumentált",
+          "source": "DLA-kézirat, 4.1. és 9.2. fejezet"
+        }
+      ],
+      "revision": 0
+    }
+  ],
+  "assets": [
+    {
+      "id": "jedlik-koncepcio",
+      "project_id": "jedlik",
+      "category": "Renderelt nézet",
+      "name": "Aula, koncepció · RMG Atelier, render: Gyulai Levente",
+      "url": "/jedlik-concept.webp",
+      "mime": "image/webp",
+      "point_ids": [
+        "jedlik-p4",
+        "jedlik-p6"
+      ],
+      "evidence_ids": [
+        "jedlik-e1",
+        "jedlik-e6"
+      ]
+    },
+    {
+      "id": "jedlik-foto",
+      "project_id": "jedlik",
+      "category": "Fotó",
+      "name": "Aula, megvalósult állapot · Palkó György",
+      "url": "/cover.webp",
+      "mime": "image/webp",
+      "point_ids": [
+        "jedlik-p9",
+        "jedlik-p14"
+      ],
+      "evidence_ids": [
+        "jedlik-e6"
+      ]
+    },
+    {
+      "id": "jedlik-diagram",
+      "project_id": "jedlik",
+      "category": "Diagram",
+      "name": "A bordázat geometriai levezetése · DLA-prezentáció, 17. dia",
+      "url": "/jedlik-process.webp",
+      "mime": "image/webp",
+      "point_ids": [
+        "jedlik-p6"
+      ],
+      "evidence_ids": [
+        "jedlik-e1",
+        "jedlik-e6"
+      ]
+    },
+    {
+      "id": "jedlik-fotomappa",
+      "project_id": "jedlik",
+      "category": "Fotó",
+      "name": "A megvalósult Jedlik fotói · Drive-mappa",
+      "url": "https://drive.google.com/drive/folders/1Ks04a1Nh0uzuDY6Agp2prlBN2gdYbAu1",
+      "mime": ""
+    },
+    {
+      "id": "jedlik-rendermappa",
+      "project_id": "jedlik",
+      "category": "Renderelt nézet",
+      "name": "A Jedlik látványtervei · Drive-mappa",
+      "url": "https://drive.google.com/drive/folders/1OHWIC3GcWaCDoxbvUHRYXCDGFXkHkCIe",
+      "mime": ""
+    },
+    {
+      "id": "jedlik-drive-aula",
+      "project_id": "jedlik",
+      "category": "Fotó",
+      "name": "Aula, közösségi tér · eredeti Drive-fájl",
+      "url": "https://drive.google.com/file/d/1AnX8DOQU1ils0pyIGRAduUcXVFS3sfcD/view?usp=drivesdk",
+      "mime": "",
+      "evidence_ids": [
+        "jedlik-e6"
+      ]
+    },
+    {
+      "id": "jedlik-drive-fo",
+      "project_id": "jedlik",
+      "category": "Renderelt nézet",
+      "name": "Aula, főnézet · eredeti Drive-fájl",
+      "url": "https://drive.google.com/file/d/1oytE04g5TVVOKtUR3THc4Ta6MkrLVDtd/view?usp=drivesdk",
+      "mime": "",
+      "evidence_ids": [
+        "jedlik-e6"
+      ]
+    },
+    {
+      "id": "taban-anyag-projekt",
+      "project_id": "taban",
+      "category": "Dokumentum",
+      "name": "Tabán · Projektanyag",
+      "url": "https://drive.google.com/file/d/0B35jSAPIhVM3VzFHTU5hRkJpNms/view?usp=sharing&resourcekey=0-53IKGD13C7eXVJp57u7OtQ",
+      "mime": "",
+      "primary_document": true
+    },
+    {
+      "id": "jedlik-anyag-2018",
+      "project_id": "jedlik",
+      "category": "Dokumentum",
+      "name": "2018-as terv",
+      "url": "https://drive.google.com/file/d/1BASegvVXjEPWAj6E6Fijy40HEflOLk0Z/view?usp=drive_link",
+      "mime": "",
+      "primary_document": true
+    },
+    {
+      "id": "jedlik-anyag-modositott",
+      "project_id": "jedlik",
+      "category": "Dokumentum",
+      "name": "Módosított tervek",
+      "url": "https://drive.google.com/drive/folders/1VlbCOKTBOs7te8B7lftAPhAQbT7c8odl?usp=sharing",
+      "mime": "",
+      "primary_document": true
+    },
+    {
+      "id": "jedlik-anyag-vegleges",
+      "project_id": "jedlik",
+      "category": "Dokumentum",
+      "name": "Végleges tervek",
+      "url": "https://drive.google.com/drive/folders/1TywRxNsZZ0hr9HhwPQjwZtnExOPVC75H?usp=drive_link",
+      "mime": "",
+      "primary_document": true
+    },
+    {
+      "id": "rev-anyag-palyazat",
+      "project_id": "rev",
+      "category": "Dokumentum",
+      "name": "Tihany–Szántód rév · Pályázat",
+      "url": "https://drive.google.com/file/d/1WaKcuUdDF8KkrCzSq2MdytezKqeJqhV5/view?usp=sharing",
+      "mime": "",
+      "primary_document": true
+    },
+    {
+      "id": "dbc-anyag-palyazat",
+      "project_id": "dbc",
+      "category": "Dokumentum",
+      "name": "Dél-budai Centrumkórház · Pályázat",
+      "url": "https://drive.google.com/file/d/1uakZVU44F9H-NCPG_MjtPC-QlSZUkS2I/view?usp=sharing",
+      "mime": "",
+      "primary_document": true
+    },
+    {
+      "id": "cmf-anyag-palyazat",
+      "project_id": "cmf",
+      "category": "Dokumentum",
+      "name": "CMF · Pályázat",
+      "url": "https://drive.google.com/file/d/1vkxBn7S4_WWevKnIKUOaWNm-NAL5P1TK/view?usp=sharing",
+      "mime": "",
+      "primary_document": true
+    },
+    {
+      "id": "dbc-render",
+      "project_id": "dbc",
+      "category": "Renderelt nézet",
+      "name": "DLA-prezentáció, 16. dia",
+      "url": "/dbc.webp",
+      "mime": "image/webp"
+    },
+    {
+      "id": "cmf-render",
+      "project_id": "cmf",
+      "category": "Renderelt nézet",
+      "name": "DLA-prezentáció, 14. dia",
+      "url": "/cmf.webp",
+      "mime": "image/webp"
+    },
+    {
+      "id": "rev-render",
+      "project_id": "rev",
+      "category": "Renderelt nézet",
+      "name": "DLA-prezentáció, 15. dia",
+      "url": "/rev.webp",
+      "mime": "image/webp"
+    },
+    {
+      "id": "taban-render",
+      "project_id": "taban",
+      "category": "Renderelt nézet",
+      "name": "DLA-prezentáció, 13. dia",
+      "url": "/deck-taban-szines.webp",
+      "mime": "image/webp"
+    }
+  ],
+  "resources": [
+    {
+      "title": "Javított DLA-értekezés – Parametrikus struktúrák",
+      "category": "Dolgozat",
+      "url": "https://docs.google.com/document/d/17v7xk6KfQIYpXJnNq77XcQ0HZQpvisJ3/edit?usp=drive_link&ouid=105630285156819627887&rtpof=true&sd=true",
+      "detail": "A javított tézisek, az esettanulmányok és a paraméter-térképek forrása.",
+      "thesisIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ]
+    },
+    {
+      "title": "Parametrikus struktúrák – DLA prezentáció",
+      "category": "Prezentáció",
+      "url": "https://docs.google.com/presentation/d/1gdngDq8dQLATfk9NglvhknQ3rVqUHJXr/edit?usp=drive_link&ouid=105630285156819627887&rtpof=true&sd=true",
+      "detail": "Az értekezés bemutatása a négy esettanulmánnyal és az öt tézissel.",
+      "thesisIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ]
+    },
+    {
+      "title": "Parametrikus struktúrák – gondolattérkép",
+      "category": "Diagram",
+      "url": "https://drive.google.com/file/d/1O2inZEf-WDCGLUoQxvRj_5YtEIS44iaT/view?usp=drive_link",
+      "detail": "A kutatás fő fogalmainak és összefüggéseinek áttekintése.",
+      "thesisIds": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ]
+    },
+    {
+      "title": "Parametrikus tervezés és parametricizmus",
+      "category": "Diagram",
+      "url": "https://drive.google.com/file/d/1m8i5E30G1lBvOT_XvHxbOJIVsbhUmOrw/view?usp=drive_link",
+      "detail": "A műhelyvita fogalmi összehasonlító ábrája. A stílusprogram és az eszköztár kapcsolatát a honlap Bevezető része fejti ki.",
+      "thesisIds": [
+        "t1",
+        "t4"
+      ]
+    },
+    {
+      "title": "Szoftveres parametrikus tervezés folyamata",
+      "category": "Diagram",
+      "url": "https://drive.google.com/file/d/16qM9_Mph2X0FH4YUBo9PuJSQPgjhf2Qg/view?usp=drive_link",
+      "detail": "A bemenetek, a modell, a változatok és az ellenőrzés folyamata egy héjszerkezet példáján.",
+      "thesisIds": [
+        "t2",
+        "t5"
+      ]
+    },
+    {
+      "title": "Gyulai Levente építészeti portfóliója",
+      "category": "Portfólió",
+      "url": "https://www.behance.net/gyulailevi",
+      "detail": "Válogatott építészeti munkák a Behance-en.",
+      "thesisIds": []
+    },
+    {
+      "title": "Projektképek és Jedlik-anyagok",
+      "category": "Drive-mappa",
+      "url": "https://drive.google.com/drive/folders/1I6TNsSJ9b9zmxSOWGyJ-X9H5RqVGilCE?usp=sharing",
+      "detail": "A projektek képei, valamint a Jedlik Ányos Gimnázium látványtervei és fotói.",
+      "thesisIds": []
+    }
+  ]
+}
