@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f8f6;color:#242625;font:13px Inter,"Helvetica Neue",Arial,sans-serif}
+button,input,select{font:inherit}
+button,select{cursor:pointer}
+header{padding:21px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:21px;font-weight:550;letter-spacing:-.7px;margin:0 0 6px}
+.micro{font-size:10px;letter-spacing:1.15px;text-transform:uppercase;color:#777b78}
+.signature{text-align:right;font-size:10px;line-height:1.7;color:#777}
+nav{display:flex;padding:0 24px;gap:28px;border-bottom:1px solid #d5d7d4}
+nav button{padding:13px 0;border:0;border-bottom:2px solid transparent;background:none;color:#858985;border-radius:0;font-size:12px}
+nav button.active{border-bottom-color:#222;color:#202322;font-weight:600}
+nav button span{font-size:10px;margin-right:8px;color:#919591}
+main{display:grid;grid-template-columns:minmax(0,1fr) 255px}
+#stage{min-height:570px;position:relative;overflow:hidden;background:#f7f8f6}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+button,select{background:white;border:1px solid #d6d9d6;border-radius:3px;padding:8px 10px;color:#363936;font-size:11px}
+button:hover{border-color:#777}
+.toolbar{position:absolute;top:17px;left:18px;display:flex;gap:4px;flex-wrap:wrap;right:12px}
+.toolbar button.active,.primary{background:#282c2a;color:#fff;border-color:#282c2a}
+aside{background:white;border-left:1px solid #daddda;padding:21px 19px}
+.section{font-size:12px;font-weight:600;margin-bottom:18px;display:flex;gap:10px}
+.section span{color:#999;font-size:10px}
+.group{margin-bottom:17px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:8px;gap:5px}
+output{font-variant-numeric:tabular-nums;font-weight:550;color:#282b29}
+input[type=range]{appearance:none;width:100%;height:2px;display:block;margin:7px 0;background:#ddd;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;background:#303431;border:2px solid white;box-shadow:0 0 0 1px #303431;border-radius:50%}
+input[type=range]::-moz-range-thumb{width:10px;height:10px;border:1px solid white;background:#303431;border-radius:50%}
+hr{border:0;border-top:1px solid #e1e3e1;margin:21px 0 17px}
+select{width:100%;margin-bottom:13px}
+.check{display:flex;align-items:center;gap:8px;font-size:11.5px;margin:10px 0}
+input[type=checkbox]{accent-color:#272b28;margin:0}
+.actions{display:flex;gap:6px;margin-top:18px}
+.actions button{flex:1;padding:11px 3px}
+.legend{position:absolute;bottom:18px;left:19px;color:#858985;font-size:10px;line-height:1.7;pointer-events:none}
+.camera{position:absolute;bottom:18px;right:17px;display:flex;gap:4px}
+.camera button{padding:7px 9px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #daddda}
+.stat{padding:18px 20px;border-right:1px solid #e2e4e2}
+.stat:last-child{border:0}
+.stat b{display:block;font-size:22px;letter-spacing:-.6px;font-weight:500;margin-top:7px;font-variant-numeric:tabular-nums}
+.stat .micro{font-size:9px;letter-spacing:.7px}
+footer{padding:18px 23px;border-top:1px solid #dedfdd;display:flex;gap:20px;align-items:flex-start;color:#676d68;font-size:12px;line-height:1.65}
+footer strong{white-space:nowrap;color:#242825;font-weight:550}
+#status{position:absolute;top:62px;left:19px;font-size:10px;color:#656c67;letter-spacing:1px;pointer-events:none}
+#formula{position:absolute;top:85px;left:19px;color:#777d78;font-size:10px;pointer-events:none}
+.note{font-size:10px;color:#8b908c;line-height:1.5;margin-top:12px}
+@media(max-width:720px){
+main{grid-template-columns:1fr}
+#stage{min-height:390px;height:53vh}
+aside{border-left:0;border-top:1px solid #ddd}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.signature{display:none}
+header{padding:17px}
+h1{font-size:18px}
+nav{padding:0 17px;gap:18px}
+nav button{font-size:11px;text-align:left}
+.stat{padding:13px 9px}
+.stat b{font-size:17px}
+.stat .micro{font-size:8px;letter-spacing:0}
+footer{flex-direction:column;gap:4px}
+.legend{font-size:9px}
+.toolbar{left:10px}
+}
+</style>
+</head>
+<body>
+<header>
+<div><h1>Parametrikus tervezés</h1><div class="micro">Geometria és szerkezeti összefüggések</div></div>
+<div class="signature">GYULAI LEVENTE<br>DLA / INTERAKTÍV MODELL</div>
+</header>
+<nav>
+<button class="active" data-model="shell"><span>01</span>Szabadformájú héjszerkezet</button>
+<button data-model="house"><span>02</span>Ortogonális épület</button>
+</nav>
+<main>
+<div id="stage">
+<canvas id="canvas"></canvas>
+<div class="toolbar">
+<button data-view="both" class="active">Héjalás + váz</button>
+<button data-view="wire">Szerkezet</button>
+<button data-view="skin">Héjalás</button>
+<button id="rotate">↻ Forgatás</button>
+</div>
+<div id="status"></div>
+<div id="formula"></div>
+<div class="legend">Húzás · térbeli forgatás<br>Görgő · nagyítás és kicsinyítés</div>
+<div class="camera">
+<button id="minus">−</button>
+<button id="plus">+</button>
+<button id="top">Felülnézet</button>
+<button id="home">Alapnézet</button>
+</div>
+</div>
+<aside>
+<div class="section"><span>01</span>Geometriai paraméterek</div>
+<div id="geo" class="controls"></div>
+<hr>
+<div class="section"><span>02</span>Szerkezeti paraméterek</div>
+<div id="structure" class="controls"></div>
+<div id="options"></div>
+<hr>
+<div class="section"><span>03</span>Megjelenítés</div>
+<div class="group">
+<div class="row"><label for="alpha">Héjalás átlátszósága</label><output id="alphaOut">82%</output></div>
+<input type="range" id="alpha" min="0" max="100" value="82">
+</div>
+<label class="check"><input id="nodes" type="checkbox">Csomópontok</label>
+<label class="check"><input id="ground" type="checkbox" checked>Alapsík és raszter</label>
+<label class="check"><input id="dimensions" type="checkbox">Befoglaló méretek</label>
+<div class="actions">
+<button class="primary" id="play">▶ Animáció</button>
+<button id="reset">Visszaállítás</button>
+</div>
+<div class="note">Sematikus geometriai modell. A szerkezeti elemek statikai méretezést nem tartalmaznak.</div>
+</aside>
+</main>
+<div class="stats">
+<div class="stat"><div class="micro">Alapterület</div><b id="area"></b></div>
+<div class="stat"><div class="micro">Héjfelület ≈</div><b id="surface"></b></div>
+<div class="stat"><div class="micro" id="stat3">Csomópontok</div><b id="count"></b></div>
+<div class="stat"><div class="micro" id="stat4">Rúdelemek</div><b id="bars"></b></div>
+</div>
+<footer><strong>Tervezési logika</strong><span id="explain"></span></footer>
+<script>
+const $=id=>document.getElementById(id);
+const c=$('canvas'),g=c.getContext('2d');
+const S=[
+['L','Hosszúság',12,40,1,28,' m'],
+['W','Fesztáv',8,26,1,16,' m'],
+['H','Ívmagasság',2,14,.1,7,' m'],
+['A','Hullámzás',0,4,.1,2.2,' m'],
+['F','Hullámok száma',1,5,1,2,''],
+['T','Csavarodás',-60,60,1,18,'°'],
+['N','Hosszirányú osztás',4,40,1,20,''],
+['M','Keresztirányú osztás',4,28,1,12,'']
+];
+const B=[
+['L','Épülethossz',6,32,.5,18,' m'],
+['W','Épületszélesség',4,14,.5,8,' m'],
+['H','Ereszmagasság',2.4,6,.1,3.2,' m'],
+['A','Tetőhajlás',15,60,1,38,'°'],
+['E','Eresztúlnyúlás',0,1.5,.05,.6,' m'],
+['N','Szarufaközök száma',4,36,1,16,''],
+['M','Hosszirányú mezők',2,10,1,4,''],
+['K','Fogópár magassága',25,85,5,55,'%']
+];
+let model='shell',view='both',p={},defs=S,states={};
+let yaw=.65,pitch=.42,zoom=1,auto=false,playing=false,phase=0,base={},dirty=true,w=0,h=0;
+let lines=[],faces=[],points=[],supports=[],surface=0;
+const fmt=n=>n.toLocaleString('hu-HU',{maximumFractionDigits:2});
+const rad=a=>a*Math.PI/180;
+function slider(id,min,max,val){
+ $(id).style.background=`linear-gradient(to right,#343936 ${(val-min)/(max-min)*100}%,#e0e3e0 ${(val-min)/(max-min)*100}%)`;
+}
+function set(d,v){
+ const [id,label,min,max,step,init,unit]=d;
+ const value=+Math.max(min,Math.min(max,Math.round(v/step)*step)).toFixed(3);
+ p[id]=value;$(id).value=value;$('o'+id).textContent=fmt(value)+unit;
+ slider(id,min,max,value);
+}
+function controls(reset=false){
+ defs=model==='shell'?S:B;
+ const previous=reset?{}:states[model]||{};
+ p={};
+ $('geo').innerHTML='';$('structure').innerHTML='';
+ defs.forEach((d,i)=>{
+  let [id,label,min,max,step,init,unit]=d;
+  let el=document.createElement('div');el.className='group';
+  el.innerHTML=`<div class="row"><label for="${id}">${label}</label><output id="o${id}"></output></div><input type="range" id="${id}" min="${min}" max="${max}" step="${step}">`;
+  $(i<(model==='shell'?6:5)?'geo':'structure').appendChild(el);
+  set(d,previous[id]??init);
+  $(id).oninput=()=>{stop();set(d,+$(id).value);build()};
+ });
+ $('options').innerHTML=model==='shell'?
+ '<div class="row">Háló típusa</div><select id="type"><option value="quad">Négyszögű háló</option><option value="tri">Háromszögelt háló</option><option value="cross">Keresztmerevítés</option></select>':
+ '<div class="row">Fedélszerkezet</div><select id="type"><option value="collar">Szarufás, fogópárral</option><option value="truss">Rácsos tartós fedélszék</option><option value="simple">Egyszerű szarufás</option></select>';
+ if(previous.type)$('type').value=previous.type;
+ $('type').onchange=()=>{stop();build()};
+ $('explain').textContent=model==='shell'?
+ 'A változó görbületű felülethez automatikusan illeszkedik a szerkezeti háló. Az osztásszám és a háló típusa a befoglaló geometria megváltoztatása nélkül is módosítható.':
+ 'A derékszögű alaprajz, az ereszmagasság és a tetőhajlás együtt határozza meg a gerinc helyzetét. A szarufák, a kötőgerendák és az oszlopok az új méretekhez igazodnak. A parametrikus módszer hagyományos építészeti formákra is alkalmazható.';
+ build();
+}
+function line(a,b,kind=0){lines.push([a,b,kind])}
+function tri(a,b,c,kind=0){
+ faces.push([a,b,c,kind]);
+ if(kind!==1){
+ let u=b.map((v,i)=>v-a[i]),v=c.map((q,i)=>q-a[i]);
+ surface+=Math.hypot(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])/2;
+ }
+}
+function quad(a,b,c,d,kind=0){tri(a,b,c,kind);tri(a,c,d,kind)}
+function shell(){
+ let {L,W,H,A,F,T,N,M}=p;
+ const grid=[];
+ for(let i=0;i<=N;i++){
+  grid[i]=[];
+  const u=i/N,t=Math.sin(2*Math.PI*F*u+.4),tw=rad(T)*(u-.5);
+  for(let j=0;j<=M;j++){
+   let v=j/M*2-1,arch=Math.cos(v*Math.PI/2);
+   let x=(u-.5)*L;
+   let y=W*.5*v+arch*H*Math.sin(tw)*.7;
+   let z=arch*Math.max(.5,H+A*t*.65)+A*.35*(1+t)+Math.sin(tw)*v*W*.24+Math.abs(Math.sin(tw))*W*.24;
+   let q=[x,y,z];grid[i][j]=q;points.push(q);
+  }
+ }
+ for(let i=0;i<=N;i++)for(let j=0;j<=M;j++){
+  let a=grid[i][j];
+  if(i<N)line(a,grid[i+1][j]);
+  if(j<M)line(a,grid[i][j+1]);
+  if(i<N&&j<M){
+   let b=grid[i+1][j],d=grid[i][j+1],e=grid[i+1][j+1];
+   if((i+j)%2){tri(a,b,d);tri(b,e,d)}
+   else{tri(a,b,e);tri(a,e,d)}
+   if($('type').value==='tri')line(...((i+j)%2?[b,d]:[a,e]),2);
+   if($('type').value==='cross'){line(a,e,2);line(b,d,2)}
+  }
+  if((j===0||j===M)&&a[2]>.01){
+   supports.push([a,[a[0],a[1],0],1]);
+  }
+ }
+ $('stat3').textContent='Csomópontok';
+ $('stat4').textContent='Hálóelemek';
+ $('count').textContent=points.length;
+ $('bars').textContent=lines.length;
+ $('formula').textContent='';
+}
+function house(){
+ const {L,W,H,A,E,N,M,K}=p;
+ const a=L/2,b=W/2,s=Math.tan(rad(A)),ridge=H+b*s,ee=H-E*s;
+ const kind=$('type').value;
+ const roof=(x,y)=>[x,y,ridge-Math.abs(y)*s];
+ $('K').closest('.group').style.display=kind==='collar'?'block':'none';
+ for(const side of [-1,1]){
+  let y=side*b;
+  quad([-a,y,0],[a,y,0],[a,y,H],[-a,y,H],1);
+  quad(roof(-a-E,0),roof(a+E,0),roof(a+E,side*(b+E)),roof(-a-E,side*(b+E)));
+  line([-a,y,0],[a,y,0]);
+  line([-a,y,H],[a,y,H]);
+  line(roof(-a-E,side*(b+E)),roof(a+E,side*(b+E)));
+  for(let i=0;i<=M;i++){
+   let x=-a+i*L/M;
+   line([x,y,0],[x,y,H]);
+   points.push([x,y,0],[x,y,H]);
+  }
+ }
+ for(const x of [-a,a]){
+  quad([x,-b,0],[x,b,0],[x,b,H],[x,-b,H],1);
+  tri([x,-b,H],[x,b,H],[x,0,ridge],1);
+  line([x,-b,0],[x,b,0]);
+ }
+ line(roof(-a-E,0),roof(a+E,0));
+ for(const x of [-a-E,a+E]){
+  for(const side of [-1,1])line(roof(x,0),roof(x,side*(b+E)));
+ }
+ for(let i=0;i<=N;i++){
+  const x=-a+L*i/N;
+  let left=roof(x,-b),right=roof(x,b),top=roof(x,0);
+  line(roof(x,-b-E),top);
+  line(top,roof(x,b+E));
+  line(left,right);
+  points.push(left,right,top);
+  if(kind==='collar'){
+   let d=b*(1-K/100);
+   line(roof(x,-d),roof(x,d),0);
+   points.push(roof(x,-d),roof(x,d));
+  }
+  if(kind==='truss'){
+   let center=[x,0,H];
+   line(center,top);
+   line(center,roof(x,-b/2));
+   line(center,roof(x,b/2));
+   points.push(center,roof(x,-b/2),roof(x,b/2));
+  }
+ }
+ $('stat3').textContent='Gerincmagasság';
+ $('stat4').textContent='Szarufaköz';
+ $('count').textContent=fmt(ridge)+' m';
+ $('bars').textContent=fmt(L/N)+' m';
+ $('formula').textContent='Gerincmagasság = ereszmagasság + (szélesség / 2) × tan α';
+}
+function build(){
+ lines=[];faces=[];points=[];supports=[];surface=0;
+ if(model==='shell')shell();else house();
+ $('area').textContent=fmt(p.L*p.W)+' m²';
+ $('surface').textContent=fmt(Math.round(surface*10)/10)+' m²';
+ dirty=true;
+}
+function resize(){
+ let r=$('stage').getBoundingClientRect();
+ w=r.width;h=r.height;
+ let d=Math.min(devicePixelRatio||1,2);
+ c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);dirty=true;
+}
+new ResizeObserver(resize).observe($('stage'));
+function stroke(a,b,color,width,dash=[]){
+ g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);
+ g.strokeStyle=color;g.lineWidth=width;g.setLineDash(dash);g.stroke();g.setLineDash([]);
+}
+function polygon(v,color){
+ g.beginPath();v.forEach((q,i)=>i?g.lineTo(...q.slice(0,2)):g.moveTo(...q.slice(0,2)));
+ g.closePath();g.fillStyle=color;g.fill();
+}
+function draw(){
+ g.clearRect(0,0,w,h);
+ let cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ let maxZ=model==='house'?p.H+p.W/2*Math.tan(rad(p.A)):p.H+p.A*1.6+p.W*.14;
+ let ext=model==='house'?p.E:0;
+ let span=Math.hypot(p.L+ext*2,p.W+ext*2);
+ let scale=Math.min((w-55)/(span*1.08),(h-150)/(span*Math.abs(sp)+maxZ*cp+2))*zoom;
+ scale=Math.max(scale,2);
+ function proj([x,y,z]){
+  let a=x*cy-y*sy,b=x*sy+y*cy;
+  return [w*.5+a*scale,h*.52+(b*sp-(z-maxZ*.42)*cp)*scale,b*cp+z*sp];
+ }
+ g.lineCap='round';g.lineJoin='round';
+ if($('ground').checked){
+  let limit=Math.ceil(Math.max(28,span));
+  for(let i=-limit;i<=limit;i+=2){
+   let col='rgba(125,132,126,.135)';
+   stroke(proj([i,-limit,0]),proj([i,limit,0]),col,.55);
+   stroke(proj([-limit,i,0]),proj([limit,i,0]),col,.55);
+  }
+  let a=p.L/2,b=p.W/2;
+  g.save();g.filter='blur(9px)';
+  polygon([[-a+.5,-b+.5,0],[a+.5,-b+.5,0],[a+.5,b+.5,0],[-a+.5,b+.5,0]].map(proj),'rgba(42,49,45,.095)');
+  g.restore();
+ }
+ let opacity=1-Number($('alpha').value)/100;
+ if(view!=='wire'&&opacity>0){
+  let fs=faces.map(([a,b,c,k])=>({q:[a,b,c].map(proj),k,a,b,c}));
+  fs.forEach(f=>f.z=f.q.reduce((s,q)=>s+q[2],0)/3);
+  fs.sort((a,b)=>a.z-b.z);
+  for(let f of fs){
+   let {a,b,c,k}=f;
+   const u=b.map((v,i)=>v-a[i]),v=c.map((q,i)=>q-a[i]);
+   const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+   const light=Math.abs((n[0]*.4+n[1]*.3+n[2]*.86)/(Math.hypot(...n)||1));
+   const shade=Math.round(145+light*65);
+   polygon(f.q,k===1?`rgba(170,175,169,${opacity*.53})`:`rgba(${shade-5},${shade+3},${shade+5},${opacity})`);
+  }
+ }
+ if(view!=='skin'){
+  const all=lines.concat(supports).map(([a,b,k])=>[proj(a),proj(b),k]);
+  all.sort((a,b)=>a[0][2]+a[1][2]-b[0][2]-b[1][2]);
+  for(let [a,b,k] of all){
+   let depth=(a[2]+b[2])/2;
+   let strength=Math.max(.35,Math.min(.94,.73+depth/span*.42));
+   let width=k===2?.55:.82;
+   stroke(a,b,`rgba(44,49,48,${strength})`,width);
+  }
+  if($('nodes').checked){
+   for(let q of points){
+    let a=proj(q);
+    g.beginPath();g.arc(a[0],a[1],1.65,0,Math.PI*2);
+    g.fillStyle='#414745';g.fill();
+   }
+  }
+ }
+ if($('dimensions').checked){
+  const a=p.L/2,b=p.W/2;
+  function dim(a,b,label){
+   let u=proj(a),v=proj(b);
+   stroke(u,v,'#8e9690',.7,[3,3]);
+   for(let q of [u,v]){stroke([q[0]-3,q[1]-3],[q[0]+3,q[1]+3],'#737a75',.8)}
+   let x=(u[0]+v[0])/2,y=(u[1]+v[1])/2;
+   g.font='11px Arial';g.textAlign='center';
+   let len=g.measureText(label).width+10;
+   g.fillStyle='#f7f8f6';g.fillRect(x-len/2,y-8,len,15);
+   g.fillStyle='#555d58';g.fillText(label,x,y+3);
+  }
+  dim([-a,b+1.4,0],[a,b+1.4,0],fmt(p.L)+' m');
+  dim([a+1.4,-b,0],[a+1.4,b,0],fmt(p.W)+' m');
+  dim([-a-1,b,0],[-a-1,b,p.H],fmt(p.H)+' m');
+ }
+ dirty=false;
+}
+function stop(){playing=false;$('play').textContent='▶ Animáció';$('status').textContent=''}
+function home(){yaw=.65;pitch=.42;zoom=1;auto=false;$('rotate').classList.remove('active');dirty=true}
+document.querySelectorAll('[data-model]').forEach(btn=>btn.onclick=()=>{
+ states[model]={...p,type:$('type').value};
+ model=btn.dataset.model;
+ document.querySelectorAll('[data-model]').forEach(b=>b.classList.toggle('active',b===btn));
+ stop();home();controls();
+});
+document.querySelectorAll('[data-view]').forEach(btn=>btn.onclick=()=>{
+ view=btn.dataset.view;
+ document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b===btn));dirty=true;
+});
+$('alpha').oninput=()=>{
+ $('alphaOut').textContent=$('alpha').value+'%';
+ slider('alpha',0,100,+$('alpha').value);dirty=true;
+};
+$('alpha').oninput();
+['nodes','ground','dimensions'].forEach(id=>$(id).onchange=()=>dirty=true);
+$('rotate').onclick=()=>{auto=!auto;$('rotate').classList.toggle('active',auto)};
+$('play').onclick=()=>{
+ if(playing){stop();return}
+ playing=true;phase=0;base={...p};
+ $('play').textContent='Ⅱ Szünet';
+ $('status').textContent='●  PARAMÉTEREK ANIMÁCIÓJA';
+};
+$('reset').onclick=()=>{
+ stop();home();controls(true);
+ $('alpha').value=82;$('alpha').oninput();
+ $('nodes').checked=false;$('ground').checked=true;$('dimensions').checked=false;
+ document.querySelector('[data-view="both"]').click();
+};
+$('home').onclick=home;
+$('top').onclick=()=>{home();yaw=0;pitch=Math.PI/2;dirty=true};
+$('plus').onclick=()=>{zoom=Math.min(3,zoom*1.15);dirty=true};
+$('minus').onclick=()=>{zoom=Math.max(.35,zoom/1.15);dirty=true};
+let drag=null;
+c.onpointerdown=e=>{
+ drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId);
+ auto=false;$('rotate').classList.remove('active');
+};
+c.onpointermove=e=>{
+ if(!drag)return;
+ yaw+=(e.clientX-drag[0])*.009;
+ pitch=Math.max(-.1,Math.min(Math.PI/2,pitch+(e.clientY-drag[1])*.007));
+ drag=[e.clientX,e.clientY];dirty=true;
+};
+c.onpointerup=c.onpointercancel=()=>drag=null;
+c.onwheel=e=>{e.preventDefault();zoom=Math.max(.35,Math.min(3,zoom*Math.exp(-e.deltaY*.001)));dirty=true};
+let last=0;
+function frame(now){
+ let dt=Math.min(.05,(now-last)/1000);last=now;
+ if(auto){yaw+=dt*.32;dirty=true}
+ if(playing){
+  phase+=dt*.58;
+  function anim(id,target,speed){
+   let f=(1-Math.cos(phase*speed))/2;
+   set(defs.find(d=>d[0]===id),base[id]+(target-base[id])*f);
+  }
+  if(model==='shell'){
+   anim('H',base.H>8?3:12,1);
+   anim('A',base.A>2?0:4,.75);
+   anim('T',base.T>0?-48:48,.65);
+   anim('N',base.N>22?8:34,.5);
+  }else{
+   anim('A',base.A>40?18:55,1);
+   anim('W',base.W>9?5:12,.62);
+   anim('L',base.L>20?10:26,.48);
+   anim('N',base.N>20?8:28,.8);
+   anim('E',base.E>.8?.2:1.2,.7);
+  }
+  build();
+ }
+ if(dirty)draw();
+ requestAnimationFrame(frame);
+}
+controls();resize();requestAnimationFrame(frame);
+</script>
+</body>
+</html>

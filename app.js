@@ -250,8 +250,15 @@ function guideView(){
  architectureExamples()+
  topic('A kutatás önálló hozzájárulása','A szakirodalomban ismert fogalmi különbséget a kutatás konkrét terveken vizsgálja. Az erre kidolgozott stílusteszt öt jegyet elemez. Ezek a felületek folytonossága, a fokozatos változás, a mezőszerű térszervezés, a rendszerek összehangolása és a jelentéshordozó forma.','Az elemzés minden jegynél elkülöníti a modellben rögzített összefüggések és az előzetes formai döntések szerepét. A kettő együttesen is alakíthatja az eredményt. A modell szabályait is a tervező határozza meg.');
 }
+function interactiveModels(){
+ return '<section class="section">'+section('Interaktív modellek','')+resourceCards([
+  {category:'01 / Módszer',title:'Parametrikus tervezés ↗',url:'./parametrikus-modszer.html',detail:'Változtasd meg a fesztávot és a szerkezeti kiosztást egy szabadformájú héjon és egy nyeregtetős épületen.'},
+  {category:'02 / Stílus',title:'Parametricizmus ↗',url:'./parametricizmus.html',detail:'Mozgasd az attraktort, és figyeld meg, hogyan változik a beépítés, az épületek magassága és a homlokzati lamellák ritmusa.'}
+ ])+'</section>';
+}
 function concepts(){
  return chapterHead(1,'A tervezési módszerek eltérő feladatokat látnak el. Egyetlen modellen belül is összekapcsolódhat a függőségek rögzítése, a geometria előállítása és a változatok értékelése.')+
+ interactiveModels()+
  topic('A modell felépítése','A parametrikus gondolkodás digitális tervezést megelőző példái közé tartoznak Luigi Moretti munkái.','A <strong>parametrikus modell</strong> függőségeket rögzít. A Jedlik-aula átlós hálójának sűrűsége meghatározza a bordák számát és távolságát.','Az <strong>algoritmus</strong> a műveletek sorrendjét írja elő. Az aula esetében ide tartozik a felület metszése, a metszésgörbék előállítása és a bordaprofilok kialakítása.')+
  photoGroup(['raszter','Parametrikus függőség · A raszter sűrűsége adja a bordák kiosztását'],['hejmodell','Algoritmikus műveletsor · Szeletelés, metszésgörbék és bordaprofilok'])+
  topic('Változatok és értékelés','A <strong>generatív tervezés</strong> szabályok alapján több változatot állít elő. Ez önmagában még nem jelent teljesítmény szerinti keresést. Az <strong>iteráció</strong> a módosítás és értékelés ismétlődő folyamata.','A <strong>szimuláció</strong> egy változat várható viselkedését modellezi. Az <strong>optimalizálás</strong> előre megadott cél és korlátok alapján keresi a kedvezőbb megoldást.')+
@@ -541,6 +548,7 @@ function resourceCards(resources) {
 function materialsView() {
   const projects=data.projects.filter(p=>data.assets.some(a=>a.project_id===p.id));
   return heading('Dokumentáció','Források és anyagok','Kézirat, prezentáció, A3-as diagramok és a projektekhez kapcsolt anyagok.')+
+    interactiveModels()+
     '<section>'+section('Kutatási dokumentumok','')+resourceCards(data.resources)+'</section>'+
     projects.map(p=>'<section class="section">'+section(p.title,'',link('Projekt megnyitása',projectPath(p.id)))+
       projectDocumentLinks(p.id)+

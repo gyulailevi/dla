@@ -1,0 +1,221 @@
+<!doctype html><html lang="hu"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Parametricizmus</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#282f2a;font:13px Arial;background:#f8f8f6}header,footer{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd}strong{font-size:23px;letter-spacing:-1px}small,h3{font-size:10px;letter-spacing:1px;color:#627069;text-transform:uppercase}main{display:grid;grid-template-columns:1fr 270px}article{height:calc(100vh - 130px);min-height:580px;position:sticky;top:0}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}aside,footer{background:white;border:1px solid #ddd}aside{padding:6px 18px 15px}label{display:block;font-size:12px;margin:9px 0}output{float:right}input{accent-color:#303932}input[type=range]{width:100%;display:block;height:10px;margin:6px 0}nav,section{position:absolute;left:15px;right:10px;top:15px}section{top:auto;bottom:15px}button{background:white;border:1px solid #ccc;padding:8px;font-size:11px;border-radius:4px;cursor:pointer;margin:2px}button:hover,.on{background:#26312c;color:white}p{color:#69736c;font-size:11px}i{display:inline-block;width:90px;height:6px;background:linear-gradient(90deg,#dae6de,#e5cead,#c65c3e)}@media(max-width:720px){main{display:block}article{min-height:420px;height:60vh;position:relative}header small{display:none}footer{flex-wrap:wrap;gap:10px}}
+</style>
+<header><strong>Parametricizmus</strong><small>Gyulai Levente / DLA 02</small></header>
+<main><article><canvas></canvas><nav></nav><section><p><i></i> &nbsp; Attraktor · húzd a vörös pontot</p><button id="minus">−</button><button id="plus">+</button><button id="home">Alapnézet</button><button id="spin">↻ Forgatás</button></section></article>
+<aside><div></div><button id="play" class="on">▶ Animáció</button><button id="reset">Visszaállítás</button><button id="variant">Új telepítési változat</button></aside></main><footer></footer>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),{sin,cos,hypot,min,max,round,PI}=Math,T=2*PI,p={},inputs=[];
+let mode=0,A=.62,B=.59,Z=1,X=5,Y=-3,seed=71,auto=false,play=false,phase=0,dirty=true,W,H,S,mark,drag;
+function stop(){play=false;$('#play').textContent='▶ Animáció'}
+function controls(title,list){
+ $('aside div').insertAdjacentHTML('beforeend','<h3>'+title+'</h3>');
+ for(let [k,name,v,l,h,u='%'] of list){
+ let el=document.createElement('label'),a=document.createElement('input'),o=document.createElement('output');
+ if(typeof v==='boolean'){a.type='checkbox';a.checked=v;el.append(a,name)}else{a.type='range';a.min=l;a.max=h;a.value=v;el.append(name,o,a)}
+ $('aside div').append(el);
+ function update(){p[k]=typeof v==='boolean'?a.checked:+a.value;o.textContent=p[k]+u;dirty=true}
+ inputs.push(()=>{if(typeof v==='boolean')a.checked=v;else a.value=v;update()});a.oninput=()=>{if(k==='t')stop();update()};update()
+ }}
+controls('01 / Telepítés',[['t','Differenciálás',67,0,100],['n','Cellák száma',18,16,55,''],['f','Telekhatár amorfitása',100,0,100],['v','Cellaméret változása',58,0,100],['s','Közterületi térköz',18,8,35],['k','Teresedések',7,1,7,'']]);
+controls('02 / Építészeti karakter',[['m','Tömegkapcsolatok',32,0,100],['h','Magassági eltérés',47,5,60,' m'],['e','Perem felé csökkenés',100,0,100],['r','Tetőperem lekerekítése',89,0,100],['soft','Kontúrlágyság',60,10,100],['fin','Lamellák sűrűsége',84,10,100],['rad','Attraktor hatósugara',34,12,75,' m']]);
+controls('03 / Lamellák', [['wave','Hullámzás',72,0,100],['depth','Bordamélység',62,10,110,' cm'],['contrast','Benapozási kontraszt',86,0,100],['twist','Elfordulás',38,0,65,'°']]);
+controls('04 / Megjelenítés',[['tone','Tetőfelület sötétsége',48,0,100],['lam','Homlokzati lamellák',true],['floors','Vízszintes szintvonalak',true],['glass','Üvegezett homlokzatok',true],['rim','Attikakontúr',true],['trees','Növényzet',true],['grad','Attraktorgradiens',true],['forces','Erővonalak',true],['marker','Attraktor megjelenítése',true],['grid','Alapraszter',true]]);
+controls('05 / Benapozás',[['az','Napirány · É 0° / K 90°',225,0,360,'°'],['alt','Napmagasság',32,0,90,'°']]);
+$('aside div').insertAdjacentHTML('beforeend','<p>A nap felé néző lamellák szélesebbek és sűrűbbek. Tájolási modell, vetett árnyékok nélkül.</p>');
+function select(i){mode=i;[...$('nav').children].forEach((a,j)=>a.classList.toggle('on',i===j));dirty=true}
+;['Épülettömegek','Helyszínrajz','Cellastruktúra','Hatásmező'].forEach((s,i)=>{let a=document.createElement('button');a.textContent=s;a.onclick=()=>select(i);$('nav').append(a)});select(0);
+const mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t),dist=(a,b)=>hypot(a[0]-b[0],a[1]-b[1]),clamp=(x,l=0,h=1)=>max(l,min(h,x));
+function curve(a,f){
+ let lens=[0];a.forEach((v,i)=>lens.push(lens[i]+dist(v,a[(i+1)%a.length])));
+ let n=round(24-f*15),i=0;
+ let q=Array.from({length:n},(_,j)=>{let t=j*lens[lens.length-1]/n;while(lens[i+1]<t)i++;return mix(a[i],a[(i+1)%a.length],(t-lens[i])/max(.00001,lens[i+1]-lens[i]))});
+ return Array.from({length:48},(_,j)=>{let u=j*n/48,i=Math.floor(u),t=u-i,b=[(1-t)**3,4-6*t*t+3*t**3,1+3*t+3*t*t-3*t**3,t**3];return [0,1].map(k=>b.reduce((s,v,l)=>s+v*q[(i+l+n-1)%n][k]/6,0))})
+}
+function cell(a,sites,base){
+ let q=base;
+ for(let b of sites){if(a===b)continue;
+ let x=b[0]-a[0],y=b[1]-a[1],z=(x*(a[0]+b[0])+y*(a[1]+b[1]))/2;
+ let r=[];q.forEach((u,i)=>{let v=q[(i+1)%q.length],f=x*u[0]+y*u[1]-z,h=x*v[0]+y*v[1]-z;if(f<=0)r.push(u);if((f<0)!=(h<0))r.push(mix(u,v,f/(f-h)))});q=r
+ }return q
+}
+function line(a,color,width=.6,fill=null,close=false){
+ g.beginPath();for(let [x,y] of a)g.lineTo(x,y);if(close)g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(color){g.strokeStyle=color;g.lineWidth=width;g.stroke()}
+}
+const poly=(a,fill,col=null,width=.6)=>line(a,col,width,fill,true);
+function dot(x,y,r,color){g.beginPath();g.arc(x,y,r,0,T);g.fillStyle=color;g.fill()}
+function draw(){
+ let state=seed,rand=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296);
+ let base=Array.from({length:180},(_,i)=>[47*cos(T*i/180),33*sin(T*i/180)]);
+ function warp([x,y]){let u=x/47,v=y/33,t=Math.atan2(v,u),k=1+(.15*cos(3*t)+.13*sin(5*t)+.08*cos(7*t))*hypot(u,v)*p.f/100;return [x*k+p.f*.03*sin(y/13),y*k+p.f*.03*sin(x/15)]}
+ let boundary=base.map(warp),sites=[];
+ for(let i=0;i<p.n;i++){let a=i*2.39996323+seed*.013,r=Math.sqrt((i+.5)/p.n),v=p.v/100*(.32+.68*p.t/100),k=1-.30*v*(r*cos(a)+.3),x=r*cos(a)*k+(rand()-.5)*.16*v,y=r*sin(a)*k+(rand()-.5)*.19*v,f=max(1,hypot(x,y)/.93);sites.push([47*x/f,33*y/f])}
+ let parks=new Set();
+ for(let target of [[0,0],[-21,9],[20,-10],[12,16],[-16,-16],[28,5],[-29,-5]].slice(0,p.k))parks.add(sites.filter(s=>!parks.has(s)).sort((a,b)=>dist(a,target)-dist(b,target))[0]);
+ let cells=sites.map(s=>{
+ let raw=cell(s,sites,base),mid=warp(s),park=parks.has(s),q=Math.exp(-Math.pow(dist(mid,[X,Y])/p.rad,2))*p.t/100;
+ let edge=clamp((1-hypot(s[0]/47,s[1]/33))/.48),h=max(1.6,(5.4+p.h*(.24*(1-p.t/100)+.06*p.t/100+.94*q))*(1-p.e/100*(1-edge*edge*(3-2*edge))));
+ const delta=u=>p.t/100*(Math.exp(-Math.pow(dist(u,[X,Y])/p.rad,2))-Math.exp(-Math.pow(dist(u,[5,-3])/34,2)));
+ let change=delta(mid);
+ let shape=curve(raw.map(v=>{
+ const local=delta(warp(v));
+ const inset=(park?.05:p.s/100*(.85+.22*(q-change)))+(park?-.18:.32)*local;
+ return warp(mix(v,s,clamp(inset,.025,.62)))
+ }),clamp(p.soft/100+.52*change,.12,1));
+ return {raw,mid,park,q,h,shape,outline:curve(raw.map(warp),.32),degree:0}
+ });
+ let buildings=cells.filter(b=>!b.park),pairs=[],links=[];
+ buildings.forEach((a,i)=>buildings.slice(i+1).forEach(b=>{let edge=a.raw.filter(x=>b.raw.some(y=>dist(x,y)<.001));if(edge.length>=2&&dist(...edge)>2)pairs.push({a,b,score:dist(a.mid,b.mid)*(.7+rand()*.5)})}));
+ for(let {a,b} of pairs.sort((a,b)=>a.score-b.score)){
+ if(links.length>=round(buildings.length*p.m*.0065))break;if(a.degree>=2||b.degree>=2)continue;
+ let u=mix(a.mid,b.mid,.2),v=mix(a.mid,b.mid,.8),x=(v[1]-u[1])*.23,y=(u[0]-v[0])*.23;
+ let shape=curve([[u[0]+x,u[1]+y],[v[0]+x,v[1]+y],[v[0]-x,v[1]-y],[u[0]-x,u[1]-y]],.28);
+ links.push({a,b,shape,mid:mix(u,v,.5),h:min(a.h,b.h)*.58,q:0});a.degree++;b.degree++
+ }
+ let C=cos(mode?0:A),D=sin(mode?0:A),sp=mode?1:sin(B),cp=mode?0:cos(B);
+ let rot=([x,y,z=0])=>[x*C-y*D,(x*D+y*C)*sp-z*cp,(x*D+y*C)*cp+z*sp];
+ let ext=boundary.map(rot);for(let b of buildings)for(let v of b.shape)ext.push(rot([...v,b.h]));
+ let xs=ext.map(a=>a[0]),ys=ext.map(a=>a[1]);
+ S=min((W-42)/(max(...xs)-min(...xs)+4),(H-174)/(max(...ys)-min(...ys)+5))*Z;
+ let ox=W/2-(max(...xs)+min(...xs))*S/2,oy=H*.49-(max(...ys)+min(...ys))*S/2;
+ function P(a){let [x,y,z]=rot(a);return [ox+x*S,oy+y*S,z]}
+ g.clearRect(0,0,W,H);g.lineJoin=g.lineCap='round';
+ if(p.grid)for(let i=-95;i<=95;i+=5){line([P([i,-95]),P([i,95])],'#e7e9e5');line([P([-95,i]),P([95,i])],'#e7e9e5')}
+ let border=boundary.map(P);poly(border,'#e6e9e3','#98a299',.8);mark=P([X,Y]);
+ if(p.grad||mode===3){
+ g.save();g.clip();g.translate(mark[0],mark[1]);g.scale(1,sp);
+ let gradient=g.createRadialGradient(0,0,0,0,0,p.rad*S*2);
+ for(let i=0;i<=30;i++){let v=Math.exp(-Math.pow(2*i/30,2));gradient.addColorStop(i/30,'rgba('+[round(220-26*v),round(229-147*v),round(223-171*v),mode===3?.96:.72].join(',')+')')}
+ g.fillStyle=gradient;g.fillRect(-W*6,-H*8,W*12,H*16);g.restore()
+ }
+ let roof=(offset=0)=>{let t=round(218-p.tone*.85+offset);return 'rgb('+(t+3)+','+(t+2)+','+(t-2)+')'};
+ if(mode>=2){
+ for(let b of cells){poly(b.outline.map(P),b.park?'#afc4a8aa':mode===2?'#ffffff49':'#ffffff09','#798579',.65);if(mode===2){let a=P(b.mid);dot(a[0],a[1],1.6,'#566653')}}
+ if(mode===2)for(let e of links)line([P(e.a.mid),P(e.b.mid)],'#98543f',1.3)
+ }else{
+ for(let b of cells.filter(a=>a.park)){
+ poly(b.shape.map(P),'#c4d2bf','#96a994');poly(b.shape.map(a=>P(mix(a,b.mid,.39))),'#e8e9df','#aab8a7');
+ if(p.trees)for(let j=0;j<13;j++){
+ let a=P(mix(b.mid,b.shape[Math.floor(rand()*48)],.66+.24*rand())),r=(.35+rand()*.43)*S;
+ g.beginPath();g.ellipse(a[0],a[1],r,r*max(.45,sp),0,0,T);g.fillStyle='#92aa8d';g.fill();g.strokeStyle='#7e9979';g.lineWidth=.4;g.stroke()
+ }}
+ let all=links.concat(buildings);
+ g.save();g.filter='blur(3px)';for(let b of all)poly(b.shape.map(([x,y])=>P([x+b.h*.14,y+b.h*.11])),'#26322c27');g.restore();
+ let sorted=mode?all:all.slice().sort((a,b)=>P(a.mid)[2]-P(b.mid)[2]);
+ for(let b of sorted){
+ let {h,shape,mid,q}=b,levels=max(1,round(h/3.2)),fillet=min(.6,h*.055)*p.r/100;
+ function ring(z,f=1){
+ let t=z/h,angle=.1*q*t*t*(3-2*t),k=f*(1-.055*q*t);
+ return shape.map(a=>{let x=a[0]-mid[0],y=a[1]-mid[1];return [mid[0]+k*(x*cos(angle)-y*sin(angle)),mid[1]+k*(x*sin(angle)+y*cos(angle)),z]})
+ }
+ let top=mode?shape.map(P):ring(h,1-.08*p.r/100).map(P);
+ if(!mode){
+ let rings=Array.from({length:levels+1},(_,l)=>ring((h-fillet)*l/levels));
+ if(fillet>0)for(let l=1;l<=3;l++){let t=l*Math.PI/6;rings.push(ring(h-fillet+fillet*sin(t),1-.08*p.r/100*(1-cos(t))))}
+ let faces=[];
+ for(let l=0;l<rings.length-1;l++)for(let i=0;i<48;i++){
+ let j=(i+1)%48,a=rings[l][i],v=rings[l][j],dx=v[0]-a[0],dy=v[1]-a[1];
+ if(dy*D-dx*C<0)continue;
+ let pts=[a,v,rings[l+1][j],rings[l+1][i]].map(P);
+ let light=(-dy*.45+dx*.35)/(hypot(dx,dy)||1),s=round(205+light*41);
+ let color=l>=levels?roof(13+light*9):p.glass?'rgb('+(s-38)+','+(s-25)+','+(s-21)+')':'rgb('+s+','+(s+3)+','+s+')';
+ faces.push({pts,color,depth:pts.reduce((s,a)=>s+a[2],0),wall:l<levels})
+ }
+ faces.sort((a,b)=>a.depth-b.depth);
+ for(let f of faces){
+ let a=f.pts;poly(a,f.color,f.color,.65);
+ if(f.wall&&p.floors)poly([a[0],a[1],mix(a[1],a[2],.085),mix(a[0],a[3],.085)],p.glass?'#e0e6e3bc':'#555e586e');
+
+ }
+ if(p.lam){
+ const az=p.az*T/360,alt=p.alt*T/360,K=p.contrast/100,wave=p.wave/100,wall=h-fillet;
+ const lengths=[0],mass=[0],sun=(x,y)=>clamp((y*sin(az)+x*cos(az))/(hypot(x,y)||1))*cos(alt);
+ for(let i=0;i<48;i++){
+ const a=shape[i],v=shape[(i+1)%48],ds=dist(a,v),light=sun(v[0]-a[0],v[1]-a[1]);
+ lengths.push(lengths[i]+ds);
+ mass.push(mass[i]+ds*(.42+p.fin*.018)*(.92+.26*q+K*(1.55*light-.57)));
+ }
+ const L=lengths[48],N=max(8,round(mass[48])),steps=max(10,levels*3),strips=[];
+ const bins=Array.from({length:256},(_,j)=>{let i=0;while(i<47&&lengths[i+1]<L*j/256)i++;return i});
+ let idx=0;
+ for(let j=0;j<N;j++){
+ const m=(j+.5)*mass[48]/N;
+ while(idx<47&&mass[idx+1]<m)idx++;
+ const start=lengths[idx]+(lengths[idx+1]-lengths[idx])*(m-mass[idx])/max(.00001,mass[idx+1]-mass[idx]);
+ let root=[],tip=[],shade=0;
+ function flush(){
+ if(root.length>1)strips.push({root,tip,d:root.reduce((s,v)=>s+v[2],0)/root.length,light:shade/root.length});
+ root=[];tip=[];shade=0
+ }
+ for(let l=0;l<=steps;l++){
+ const t=l/steps,z=t*wall,phi=T*(start/L*2-t*(.76+.48*q))+.08*mid[0],fade=sin(PI*t);
+ let arc=(start+L+wave*fade*min(wall*.14,L*.046)*(.58*sin(phi)+.42*cos(T*t)))%L;
+ let i=bins[Math.floor(256*arc/L)];while(i<47&&lengths[i+1]<arc)i++;
+ const u=(arc-lengths[i])/max(1e-6,lengths[i+1]-lengths[i]),a=shape[i],v=shape[(i+1)%48],prev=shape[(i+47)%48],next=shape[(i+2)%48];
+ let dx=(v[0]-prev[0])*(1-u)+(next[0]-a[0])*u,dy=(v[1]-prev[1])*(1-u)+(next[1]-a[1])*u;
+ const ang=.1*q*t*t*(3-2*t),co=cos(ang),si=sin(ang),f=1-.055*q*t,dir=Math.atan2(dy,dx)+ang;
+ const tx=cos(dir),ty=sin(dir),light=sun(tx,ty),exposure=(1-K)*.48+K*light;
+ if(ty*D-tx*C<.045){flush();continue}
+ let x=a[0]+u*(v[0]-a[0])-mid[0],y=a[1]+u*(v[1]-a[1])-mid[1];
+ let rx=mid[0]+f*(x*co-y*si),ry=mid[1]+f*(x*si+y*co);
+ const bend=p.twist*PI/180*(.63*sin(phi)+.37*(2*exposure-1)),depth=p.depth*.01*(.18+1.24*exposure)*(.75+.25*fade)*(1+.31*wave*cos(phi));
+ root.push(P([rx,ry,z]));tip.push(P([rx+depth*sin(dir+bend),ry-depth*cos(dir+bend),z]));shade+=exposure
+ }
+ flush()
+ }
+ strips.sort((a,b)=>a.d-b.d);
+ for(let {root,tip,light} of strips){
+ line(root,'rgba(39,53,56,.42)',max(.44,S*.09));
+ poly(root.concat(tip.slice().reverse()),'rgba(219,219,207,'+(.45+.48*light)+')');
+ line(tip,'rgba(255,254,243,'+(.68+.32*light)+')',max(.48,S*(.045+.088*light)));
+ }
+ }
+ }
+ poly(top,roof(b.a?-6:0),'#6b706a',.8);
+ if(p.rim){let m=P([...mid,h]);poly(top.map(a=>mix(a,m,.055)),null,'#f1f0eaca',.75);poly(top.map(a=>mix(a,m,.078)),null,'#66696366',.45)}
+ }
+ }
+ if(p.forces){
+ g.save();g.lineCap='round';
+ for(let j=0;j<20;j++){
+ let t=j*T/20,at=r=>P([X+cos(t)*r,Y+sin(t)*r]);
+ for(let k=0;k<32;k++){
+ let r=p.rad*(.12+k*.055),alpha=.32*Math.exp(-r*r/(p.rad*p.rad));
+ if(r*S<16)continue;
+ line([at(r),at(r+.055*p.rad)],'rgba(140,64,39,'+alpha+')',.9);
+ }
+ for(let r of [.49*p.rad,1.02*p.rad]){
+ let a=at(r),b=at(r+1),u=Math.atan2(b[1]-a[1],b[0]-a[0]);
+ if(dist(mark,a)>23)line([[a[0]+5*cos(u-.48),a[1]+5*sin(u-.48)],a,[a[0]+5*cos(u+.48),a[1]+5*sin(u+.48)]],'#98432a55',.85)
+ }
+ }
+ g.restore()
+ }
+ if(p.lam){
+ let t=p.az*T/360,dx=sin(t)*C+cos(t)*D,dy=(sin(t)*D-cos(t)*C)*sp;
+ let u=Math.atan2(dy,dx),x=W-51,y=H-62;
+ dot(x,y,32,'#ffffffdb');line([[x,y],[x+21*cos(u),y+21*sin(u)]],'#b4553c',1.2);dot(x+21*cos(u),y+21*sin(u),4,'#c35f38');
+ g.fillStyle='#374139';g.textAlign='center';g.fillText('É',x+23*D,y-23*C*sp+3)
+ }
+ if(p.marker){let [x,y]=mark;dot(x,y,12,'#ffffffdd');g.strokeStyle='#b4553c';g.lineWidth=.9;g.stroke();dot(x,y,4,'#b4553c');for(let [u,v] of [[1,0],[-1,0],[0,1],[0,-1]])line([[x+u*8,y+v*8],[x+u*17,y+v*17]],'#b4553c',.8)}
+ let hs=buildings.map(b=>b.h);
+ $('footer').innerHTML=['Épülettömegek','Épületszárnyak','Teresedések','Épületmagasság'].map((a,i)=>'<div><small>'+a+'</small><br>'+[buildings.length,links.length,p.k,[min(...hs),max(...hs)].map(v=>v.toFixed(1).replace('.',',')).join('–')+' m'][i]+'</div>').join('');
+ dirty=false
+}
+function resize(){let r=c.getBoundingClientRect();W=r.width;H=r.height;let d=min(devicePixelRatio||1,2);c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);dirty=true}
+function home(){A=.62;B=.59;Z=1;auto=false;$('#spin').classList.remove('on');select(0)}
+$('#home').onclick=home;$('#spin').onclick=()=>{select(0);auto=!auto;$('#spin').classList.toggle('on',auto)};
+$('#variant').onclick=()=>{stop();seed+=137;dirty=true};
+$('#reset').onclick=()=>{stop();home();X=5;Y=-3;seed=71;inputs.forEach(f=>f())};
+$('#play').onclick=()=>{if(play)return stop();phase=0;play=true;$('#play').textContent='Ⅱ Szünet'};
+function magnify(t){Z=clamp(Z*t,.4,4);dirty=true}
+$('#minus').onclick=()=>magnify(.87);$('#plus').onclick=()=>magnify(1.15);
+c.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.001))};
+c.onpointerdown=e=>{let move=p.marker&&dist([e.offsetX,e.offsetY],mark)<24;drag={x:e.clientX,y:e.clientY,move,X,Y,S};if(move)stop();auto=false;$('#spin').classList.remove('on');c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(!drag)return;let x=e.clientX-drag.x,y=e.clientY-drag.y;if(drag.move){let a=mode?0:A,u=x/drag.S,v=y/(drag.S*(mode?1:sin(B)));X=clamp(drag.X+u*cos(a)+v*sin(a),-48,48);Y=clamp(drag.Y-u*sin(a)+v*cos(a),-35,35)}else if(!mode){A+=x*.009;B=clamp(B+y*.007,.17,PI/2);drag.x=e.clientX;drag.y=e.clientY}dirty=true};
+c.onpointerup=c.onpointercancel=()=>drag=null;
+let last=0;
+function frame(now){let dt=min(.08,(now-last)/1000);last=now;if(auto){A+=dt*.23;dirty=true}if(play){phase+=dt;X=23*sin(phase*.31);Y=15*cos(phase*.37);dirty=true}if(dirty&&W&&H)draw();requestAnimationFrame(frame)}
+resize();window.addEventListener('resize',resize);if(window.ResizeObserver)new ResizeObserver(resize).observe($('article'));requestAnimationFrame(frame);
+</script></html>
