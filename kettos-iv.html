@@ -1,0 +1,190 @@
+<!doctype html><html lang="hu"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kettős ív · A forma alakulása</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242b29;background:#f6f6f2;font:13px Arial,sans-serif;--red:#b54429}header,footer,.row,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}header,footer{padding:18px 3%;background:white;border-bottom:1px solid #dadcd6}h1{font-size:23px;margin:0;letter-spacing:-.9px;font-weight:550}small,h3{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:#69736c}h3{margin:21px 0 15px;border-top:1px solid #ddd;padding-top:16px}h3:first-child{margin-top:0;border:0;padding:0}main{display:grid;grid-template-columns:1fr 285px}article{min-width:0}#stage{height:clamp(520px,72vh,930px);position:relative}canvas{width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}nav,.bar{position:absolute;left:2.8%;right:2.8%;top:18px;flex-wrap:wrap}.bar{top:auto;bottom:15px;color:#666;font-size:11px}aside{padding:22px;background:#fff;border-left:1px solid #ddd}label{display:block;font-size:12px;margin:13px 0}output{float:right;font-variant-numeric:tabular-nums}input{accent-color:#27332f}input[type=range]{appearance:none;width:100%;height:3px;background:#d6dbd7;margin:12px 0 4px;cursor:pointer}input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;background:#283330;border-radius:50%}button{font:12px Arial;background:white;border:1px solid #d5dad6;padding:9px 11px;border-radius:4px;cursor:pointer;color:inherit}button.on,button:hover{background:#242d29;color:#fff}section{border-top:1px solid #d6dad5;padding:20px 3%;background:#fff}#timeline::-webkit-slider-thumb{background:var(--red);width:15px;height:15px}#timeline{margin:22px 0 10px}#steps{display:flex;justify-content:space-between}#steps button{padding:5px 0;border:none;color:#747b76;background:none}#steps button.on,#steps button:hover,em{color:var(--red);font-style:normal;font-weight:600}p{line-height:1.55;color:#555e5a;margin:12px 0 0}#play{background:var(--red);color:white;border:0;min-width:108px}footer{border-top:1px solid #ddd;flex-wrap:wrap}footer b{display:block;font-size:19px;font-weight:400;margin-top:5px}#title{font-size:17px;font-weight:500;letter-spacing:-.35px}aside p{font-size:11px}#info{min-height:40px} @media(max-width:820px){main{display:block}#stage{height:63vh;min-height:465px}header small{display:none}aside{border-left:0}#steps{flex-wrap:wrap;gap:4px}#steps button{font-size:11px}nav button,.bar button{padding:7px;font-size:11px}.bar span{display:none}footer{gap:20px}h1{font-size:20px}}
+</style>
+<header><h1>Kettős ív <em>·</em> Kulturális központ</h1><small>Gyulai Levente &nbsp; / &nbsp; DLA &nbsp; · &nbsp; Parametricizmus &nbsp; 03</small></header>
+<main><article><div id="stage"><canvas aria-label="Forgatható épületmodell"></canvas><nav><div id="views"></div><button id="rotate">↻ Körbejárás</button></nav><div class="bar"><span>Húzás · forgatás &nbsp; / &nbsp; Görgő · nagyítás</span><div><button id="minus">−</button> <button id="plus">+</button> <button id="home">Alapnézet</button></div></div></div>
+<section><div class="row"><div id="title"></div><button id="play">▶ Lejátszás</button></div><input id="timeline" aria-label="A forma alakulása" type="range" min="0" max="500" value="500"><div id="steps"></div><p id="info"></p></section></article>
+<aside><h3>Telek és hatásmező</h3><div id="layers"></div><p>Szürke · eredeti 5 m-es háló<br><span style="color:#216862">Zöld · alakított raszter</span><br><em>Terrakotta · rácspontok elmozdulása</em></p><p>A nyilak a síkbeli alakváltozást jelölik. A telekhatár rögzített. A környezet elvi helyszínrajz.</p><hr style="border:0;border-top:1px solid #ddd;margin:17px 0"><div id="params"></div><button id="reset">Alapértékek</button><p>A paraméterek az adott formaalakítási lépéstől érvényesülnek. A méretek a geometriai modellre vonatkoznak.</p></aside></main>
+<footer></footer>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),{sin,cos,exp,PI,hypot,min,max,floor,round}=Math;
+const p={},fields={},defs=['01 / Alaprajz',['bend','Alaprajzi elhajlás',0,14,8,' m',1],['waist','Középső szűkület',0,42,24,'%',1],'02 / Tetőfelület',['H','Főcsúcs emelése',8,37,26,' m',2],['L','Második csúcs emelése',4,28,15,' m',2],['gap','Csúcsok távolsága',24,54,41,' m',2],['shift','Gerinc eltolása',-14,14,-5,' m',2],'03 / Bejárat',['lift','Perememelés',2,18,11,' m',3],['width','Perememelés hatósugara',9,34,21,' m',3],['over','Előtető kinyúlása',1,10,6,' m',3],'04 / Felületosztás',['bars','Homlokzati mezők',14,88,54,'',4],['panels','Tetőosztás',8,55,26,'',5]];
+const stages=[['Alapsík','A kiinduló felület','A 110 × 52 méteres sík két irányban osztott hálója adja a későbbi tetőfelületet.'],['Kontúr','Az alaprajzi kontúr alakítása','Az alaprajz tengelye meghajlik, a két tér közötti szakasz összeszűkül. A perem és a belső háló együtt változik.'],['Tömeg','Két tér egyetlen héj alatt','A nagyterem és a kisebb kiállítótér fölött két eltérő magasságú ív emelkedik ki. A köztük kialakuló nyereg a csúcsok távolságával változik.'],['Felnyitás','A bejárati perem felnyitása','Az előcsarnok fölött megemelkedik és előrenyúlik a héj széle. A két oldalsó perem továbbra is az alapsíkhoz simul.'],['Homlokzat','A homlokzat illesztése','A visszahúzott üvegfal felső éle a héjhoz igazodik. Az osztóbordák magasságát minden pontban a helyi tetőmagasság adja.'],['Burkolat','A héj és a homlokzat kapcsolata','A burkolat fugái követik a felület görbületét. A főcsúcs vagy a bejárat módosításával egyszerre változik a tető, az üvegfal és a felületosztás.']];
+let phase=5,mode=0,angle=-.37,pitch=.32,zoom=1,spin=false,play=false,dirty=true,drag=null,quick=false,timer;
+const clamp=(x,a=0,b=1)=>max(a,min(b,x)),ease=x=>clamp(x)**2*(3-2*clamp(x)),gauss=x=>exp(-x*x);
+function update(){dirty=true;quick=true;clearTimeout(timer);timer=setTimeout(()=>{dirty=true;quick=false},160)}
+const layers={};
+for(const [id,name] of Object.entries({env:'Környezet',old:'Eredeti háló',warp:'Torzult háló',flow:'Erővonalak és irányok'})){
+ let l=document.createElement('label');l.innerHTML='<input type="checkbox" checked> '+name;$('#layers').append(l);layers[id]=l.lastElementChild;layers[id].onchange=()=>dirty=true
+}
+function toggle(b){play=b;$('#play').textContent=b?'Ⅱ Szünet':'▶ Lejátszás';dirty=true}
+function seek(v){phase=v;$('#timeline').value=round(v*100);let k=Math.ceil(v);$('#title').innerHTML='<em>0'+(k+1)+'</em> &nbsp; '+stages[k][1];$('#info').textContent=mode===4?'A fekete körvonal a héj vetülete. Az alaprajzi elhajlás és a szűkület a teljes hálóra hat, a bejárat kinyúlása helyileg módosítja a rasztert. A magassági lépések során a vetület változatlan.':stages[k][2];[...$('#steps').children].forEach((a,i)=>a.classList.toggle('on',i===k));dirty=true}
+for(let d of defs){
+ if(typeof d==='string'){$('#params').insertAdjacentHTML('beforeend','<h3>'+d+'</h3>');continue}
+ let [k,name,l,h,v,u,step]=d,el=document.createElement('label');el.innerHTML=name+'<output></output><input type="range" min="'+l+'" max="'+h+'" value="'+v+'">';$('#params').append(el);
+ let a=el.lastChild;fields[k]=a;p[k]=v;a.previousSibling.textContent=v+u;
+ a.oninput=()=>{toggle(false);p[k]=+a.value;a.previousSibling.textContent=a.value+u;if(phase<step)seek(step);update()}
+}
+function buttons(id,names,cb){names.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>cb(i);$(id).append(b)})}
+function view(i){mode=i;seek(phase);[...$('#views').children].forEach((a,j)=>a.classList.toggle('on',j===i));dirty=true}
+buttons('#views',['Térbeli modell','Felületháló','Felülnézet','Homlokzat','Telekraszter'],view);
+buttons('#steps',stages.map(d=>d[0]),i=>{toggle(false);seek(i)});
+$('#timeline').oninput=e=>{toggle(false);seek(+e.target.value/100);update()};
+$('#play').onclick=()=>{if(!play&&phase>=5)seek(0);toggle(!play)};
+function rotate(v){spin=v;$('#rotate').classList.toggle('on',v);dirty=true}
+$('#rotate').onclick=()=>{if(mode>1)view(0);rotate(!spin)};
+function home(){angle=-.37;pitch=.32;zoom=1;rotate(false);view(0)}
+$('#home').onclick=home;$('#reset').onclick=()=>{for(let d of defs)if(Array.isArray(d)){fields[d[0]].value=d[4];fields[d[0]].oninput()}Object.values(layers).forEach(l=>l.checked=true);home();seek(5)};
+function mag(f){zoom=clamp(zoom*f,.6,3);update()}
+$('#plus').onclick=()=>mag(1.16);$('#minus').onclick=()=>mag(1/1.16);
+c.onwheel=e=>{e.preventDefault();mag(exp(-e.deltaY*.001))};
+c.onpointerdown=e=>{rotate(false);drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(!drag)return;if(mode>1){angle=0;pitch=mode===3?0:1.52;view(0)}angle+=(e.clientX-drag[0])*.009;pitch=clamp(pitch+(e.clientY-drag[1])*.007,0,PI/2);drag=[e.clientX,e.clientY];update()};
+c.onpointerup=c.onpointercancel=()=>{drag=null;dirty=true};
+function draw(){
+ const moving=quick||spin||play||drag,ratio=moving?.88:min(2,max(1.4,devicePixelRatio)),W=round(c.clientWidth*ratio),H=round(c.clientHeight*ratio);
+ if(!W||!H)return;if(c.width!==W||c.height!==H){c.width=W;c.height=H}
+ const im=g.createImageData(W,H),pix=new Uint32Array(im.data.buffer),depth=new Float32Array(W*H);depth.fill(-1e5);
+ const col=(r,g,b)=>0xff000000|(round(b)<<16)|(round(g)<<8)|round(r),grey=v=>col(v,v+1,v-2);
+ pix.fill(col(246,246,242));
+ const A=mode>1?0:angle,B=mode===2||mode===4?PI/2:mode===3?0:pitch,C=cos(A),D=sin(A),sp=sin(B),cp=cos(B);
+ let a=ease(phase),b=ease(phase-1),d=ease(phase-2),e=ease(phase-3),f=ease(phase-4);
+ function surface(u,v){
+ let x=110*(u-.5),t=v*2-1,edge=max(0,1-(x/55)**6),w=26*(1-a*p.waist*.01*gauss((x-2)/17)),y=w*t+a*p.bend*sin(x/15)+d*p.over*v**4*gauss(x/p.width)*edge;
+ let z=b*(p.H*gauss((x+p.gap/2)/21)*gauss((t-p.shift/30)/.88)+p.L*gauss((x-p.gap/2)/19)*gauss((t+p.shift/30)/.82))*(1-t*t);
+ z+=d*p.lift*gauss((x+3)/p.width)*v**3;
+ return [x+a*(3*t*sin(PI*u)-13*(2*u-1)*t**4),y,z*edge]
+ }
+ let n=moving?88:164,m=moving?40:76,grid=[],lo=1e5,hi=-1e5,left=1e5,right=-1e5,peak=0,area=0;
+ for(let i=0;i<=n;i++){let row=[];for(let j=0;j<=m;j++){
+ let q=surface(i/n,j/m),[x,y,z]=q,U=x*C-y*D,V=(x*D+y*C)*sp-z*cp;
+ peak=max(peak,z);lo=min(lo,V);hi=max(hi,V);left=min(left,U);right=max(right,U);row.push(q)
+ }grid.push(row)}
+ const plan=mode===4,env=layers.env.checked,ground=mode!==3;
+ if(ground&&(env||plan||layers.warp.checked||layers.old.checked)){
+ let ex=80*Math.abs(C)+55*Math.abs(D),ey=(80*Math.abs(D)+55*Math.abs(C))*sp;
+ left=-ex;right=ex;lo=min(lo,-ey);hi=max(hi,ey)
+ }
+ let s=min(W*.93/(right-left+4),(H-145*ratio)/(hi-lo+10))*zoom,ox=W*.5-(right+left)*s/2,oy=H*.51-(hi+lo)*s/2;
+ function P([x,y,z]){let t=x*D+y*C;return [ox+s*(x*C-y*D),oy+s*(t*sp-z*cp),t*cp+z*sp]}
+ function tri(a,b,c,color){
+ let x=a[0],y=a[1],bx=b[0]-x,by=b[1]-y,cx=c[0]-x,cy=c[1]-y,k=bx*cy-by*cx;if(Math.abs(k)<1e-6)return;
+ let X=max(0,Math.ceil(min(x,b[0],c[0]))),Y=max(0,Math.ceil(min(y,b[1],c[1]))),R=min(W-1,floor(max(x,b[0],c[0]))),F=min(H-1,floor(max(y,b[1],c[1])));
+ for(let j=Y;j<=F;j++)for(let i=X;i<=R;i++){
+ let u=((i-x)*cy-(j-y)*cx)/k,v=((j-y)*bx-(i-x)*by)/k;if(u<-.00001||v<-.00001||u+v>1.00001)continue;
+ let z=a[2]+u*(b[2]-a[2])+v*(c[2]-a[2]),idx=j*W+i;if(z>=depth[idx]){depth[idx]=z;pix[idx]=color}
+ }}
+ function quad(a,b,c,d,col){tri(a,b,c,col);tri(a,c,d,col)}
+ function line(a,b,color,width=1,bias=.13){
+ let dx=b[0]-a[0],dy=b[1]-a[1],steps=max(1,Math.ceil(max(Math.abs(dx),Math.abs(dy)))),r=floor(width*ratio/2);
+ for(let i=0;i<=steps;i++){let t=i/steps,x=round(a[0]+dx*t),y=round(a[1]+dy*t),z=a[2]+(b[2]-a[2])*t+bias;
+ for(let j=y-r;j<=y+r;j++)for(let k=x-r;k<=x+r;k++){if(k<0||j<0||k>=W||j>=H)continue;let idx=j*W+k;if(z>=depth[idx]){pix[idx]=color;depth[idx]=z}}
+ }}
+
+ const T=2*PI,G=(x,y,z=-.18)=>P([x,y,z]);
+ function plot(x,y,w,h,tone,z=-.38){quad(G(x,y,z),G(x+w,y,z),G(x+w,y+h,z),G(x,y+h,z),tone)}
+ function disk(x,y,r,z,tone){let o=G(x,y,z);for(let i=0;i<16;i++)tri(o,G(x+r*cos(T*i/16),y+r*sin(T*i/16),z),G(x+r*cos(T*(i+1)/16),y+r*sin(T*(i+1)/16),z),tone)}
+ if(env&&ground){
+ plot(-80,-55,160,110,col(231,235,222));
+ plot(-85,57,170,7,grey(222));plot(-90,-80,7,150,grey(222));plot(83,-80,7,150,grey(222));
+ for(let x=-84;x<84;x+=7)line(G(x,60.5),G(x+3,60.5),grey(249),.6,0)
+ plot(-63,-38,126,76,grey(239));plot(-17,37,35,18,col(239,234,222));
+ plot(-79,-3,159,5,grey(238));plot(-68,-46,136,3,grey(240));
+ for(let x of [-65,63])plot(x,-45,3,100,grey(240));
+ for(let j=0;j<110;j++){
+ let x=j<60?(j%2?1:-1)*(68+10*(.5+.5*sin(j*77))):-74+148*((j-60)%25)/24;
+ let y=j<60?-50+100*((j*37)%61)/61:j<85?-50+2*cos(j*22):47+5*sin(j*23);
+ if(y>35&&Math.abs(x)<22)continue;
+ let r=1.3+.64*sin(j*37),z=plan?0:r*2.35;
+ disk(x+1.1,y+.8,r*1.14,-.27,col(205,213,196));
+ line(G(x,y),G(x,y,z),grey(111),.5,0);
+ disk(x,y,r,z,col(151+8*cos(j),171+9*cos(j),143+8*cos(j)));
+ if(!plan)for(let k=-4;k<=5;k++)disk(x,y,r*Math.sqrt(1-k*k/36),z+k*r/6,col(150+k*4,170+k*4,144+k*4))
+ }
+ for(let x of [-114,94])for(let y of [-54,-26,6,36]){
+ let z=5+3*sin(y),a=G(x,y,z),b=G(x+20,y,z),v=G(x+20,y+19,z),q=G(x,y+19,z);
+ quad(a,b,v,q,grey(229));quad(q,v,G(x+20,y+19),G(x,y+19),grey(209));
+ for(let i of [x,x+20])quad(G(i,y),G(i,y,z),G(i,y+19,z),G(i,y+19),grey(218))
+ }
+ }
+ function warp(x,y){
+ let u=clamp(x/110+.5),v=clamp(y/52+.5),r=surface(u,v);
+ let weight=clamp((80-Math.abs(x))/25)*clamp((55-Math.abs(y))/29);
+ return [x+weight*(r[0]-110*(u-.5)),y+weight*(r[1]-52*(v-.5))]
+ }
+ function net(){
+ if(!ground)return;
+ for(let dir of [0,1]){
+ let l=dir?55:80,k=dir?80:55;
+ for(let i=-l;i<=l;i+=5){
+ let point=t=>dir?[t,i]:[i,t];
+ if(layers.old.checked)for(let j=-k;j<k;j+=2)line(G(...point(j)),G(...point(j+1)),grey(plan?181:207),.4,.03);
+ if(layers.warp.checked||Math.abs(i)===l){
+ let last=G(...warp(...point(-k)));
+ for(let j=1-k;j<=k;j++){
+ let next=G(...warp(...point(j)));
+ line(last,next,Math.abs(i)===l?col(77,99,87):plan?col(89,139,132):col(154,178,166),Math.abs(i)===l?1:.5,.055);last=next
+ }}
+ }}
+ }
+ net();
+ function arrows(){
+ if(!ground||!layers.flow.checked)return;
+ for(let x=-70;x<=70;x+=10)for(let y=-50;y<=50;y+=10){
+ let [u,v]=warp(x,y),o=G(x,y),end=G(u,v),dx=end[0]-o[0],dy=end[1]-o[1],l=hypot(dx,dy);
+ if(l<ratio*5||(!plan&&Math.abs(x)<55&&Math.abs(y)<26))continue;
+ let ink=plan?col(176,65,41):col(187,103,78),angle=Math.atan2(dy,dx),r=min(l*.44,ratio*5);
+ if(plan)o[2]=end[2]=500;
+ line(o,end,ink,.72,.28);
+ for(let sign of [-1,1])line(end,[end[0]-r*cos(angle+sign*.49),end[1]-r*sin(angle+sign*.49),end[2]],ink,.85,.85)
+ }}
+ if(plan){
+ for(let side of [0,1])for(let k of [0,1]){
+ let edge=t=>P([...(k?surface(side,t):surface(t,side)).slice(0,2),.2]);
+ for(let i=0;i<120;i++)line(edge(i/120),edge((i+1)/120),col(39,53,49),1.35)
+ }
+ }
+ if(!plan){
+ let projected=grid.map(row=>row.map(P));
+ const floorPt=([x,y,z])=>P([x+z*.26,y+z*.18,-.05]);
+ for(let i=0;i<n;i++)for(let j=0;j<m;j+=4){
+ let k=min(m,j+4);quad(floorPt(grid[i][j]),floorPt(grid[i+1][j]),floorPt(grid[i+1][k]),floorPt(grid[i][k]),grey(228-20*b))}
+ function glass(u,t){let [x,y,z]=surface(u,.86);return P([x,y,z*t*e])}
+ if(e>0){
+ for(let i=0;i<p.bars;i++){let u=i/p.bars,v=(i+1)/p.bars,t=sin(23*u)*9+cos(i*13)*4;
+ for(let j=0;j<8;j++){let v1=j/8,v2=(j+1)/8,l=76+32*v1+t;quad(glass(u,v1),glass(v,v1),glass(v,v2),glass(u,v2),col(l,l+22,l+27))}
+ line(glass(u,0),glass(u,1),grey(205),1.1);
+ if(i%3===0)line(glass(u,.02),glass(u,.99),grey(57),.48,.21)
+ }}
+ for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+ const q=grid[i][j],r=grid[i+1][j],t=grid[i][j+1],x=r[0]-q[0],y=r[1]-q[1],z=r[2]-q[2],X=t[0]-q[0],Y=t[1]-q[1],Z=t[2]-q[2];
+ let nx=y*Z-z*Y,ny=z*X-x*Z,nz=x*Y-y*X,len=hypot(nx,ny,nz)||1;area+=len;
+ let light=(-.52*nx-.43*ny+.72*nz)/len,front=(nx*D+ny*C)*cp+nz*sp>0;
+ let tone=front?min(248,179+68*light+11*q[2]/max(peak,1)):98+light*25;
+ quad(projected[i][j],projected[i+1][j],projected[i+1][j+1],projected[i][j+1],mode===1?grey(front?234:175):col(tone+3,tone+2,tone-3))
+ }
+ for(let j of [0,m])for(let i=0;i<n;i++){
+ let a=grid[i][j],b=grid[i+1][j],lower=q=>P([q[0],q[1],max(0,q[2]-.5)]);
+ quad(P(a),P(b),lower(b),lower(a),grey(154));line(P(a),P(b),grey(100),.7,.18)}
+ let nu=p.panels,nv=round(nu*.58),wire=mode===1||phase<=1;
+ if(wire||f>0){
+ const ink=wire?grey(100):grey(190-38*f);
+ for(let i=0;i<=nu;i++){let last=P(surface(i/nu,0));for(let j=1;j<=m;j++){let next=P(surface(i/nu,j/m));line(last,next,ink,.5,.18);last=next}}
+ for(let j=0;j<=nv;j++){let last=P(surface(0,j/nv));for(let i=1;i<=n;i++){let next=P(surface(i/n,j/nv));line(last,next,ink,.5,.18);last=next}}
+ }
+ if(phase>=1&&phase<4&&mode!==2)for(let u of [.5-p.gap/220,.5+p.gap/220]){let t=surface(u,.5);line(P(t),P([t[0],t[1],t[2]+3]),col(178,65,41),1);line(P([t[0]-.45,t[1],t[2]+3]),P([t[0]+.45,t[1],t[2]+3]),col(178,65,41),1)}
+ if(d>.5&&mode!==2)for(let [x,y] of [[-8,32],[-6.7,33],[7,38],[17,39],[18,39]]){
+ let ink=grey(55);line(P([x,y,.6]),P([x,y,1.42]),ink,1.5);line(P([x,y,1.57]),P([x,y,1.73]),ink,1.1);
+ for(let t of [-1,1])line(P([x,y,.73]),P([x+t*.16,y,0]),ink,.75)}
+ }
+ arrows();
+ g.putImageData(im,0,0);
+ let fmt=x=>x.toLocaleString('hu-HU',{maximumFractionDigits:1});
+ $('footer').innerHTML=['Hossz','Legmagasabb pont','Héjfelület ≈','Bejárati perem · közép'].map((x,i)=>'<div><small>'+x+'</small><b>'+['110 m',fmt(peak)+' m',fmt(round(area))+' m²',fmt(surface(.5,1)[2])+' m'][i]+'</b></div>').join('');
+ dirty=false
+}
+let last=0;
+function frame(now){let dt=min(.12,(now-last)/1000);last=now;if(spin){angle+=dt*.24;dirty=true}if(play){seek(min(5,phase+dt*.26));if(phase>=5)toggle(false)}if(dirty)draw();requestAnimationFrame(frame)}
+window.onresize=()=>dirty=true;view(0);seek(5);requestAnimationFrame(frame);
+</script></html>
