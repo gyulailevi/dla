@@ -252,8 +252,8 @@ function guideView(){
 }
 function interactiveModels(){
  return '<section class="section">'+section('Interaktív modellek','')+resourceCards([
-  {category:'01 / Módszer',title:'Parametrikus tervezés ↗',url:'./parametrikus-modszer.html',detail:'Változtasd meg a fesztávot és a szerkezeti kiosztást egy szabadformájú héjon és egy nyeregtetős épületen.'},
-  {category:'02 / Stílus',title:'Parametricizmus ↗',url:'./parametricizmus.html',detail:'Mozgasd az attraktort, és figyeld meg, hogyan változik a beépítés, az épületek magassága és a homlokzati lamellák ritmusa.'}
+  {category:'01 / Módszer',title:'Parametrikus tervezés ↗',url:'./parametrikus-modszer.html',detail:'A modell egy szabadformájú héjszerkezet és egy nyeregtetős épület példáján mutatja be, hogyan hat a fesztáv és a szerkezeti kiosztás változása a geometriára.'},
+  {category:'02 / Stílus',title:'Parametricizmus ↗',url:'./parametricizmus.html',detail:'Az attraktor helyzetével együtt változik az épületek alaprajzi kontúrja, magassága és a homlokzati lamellák ritmusa.'}
  ])+'</section>';
 }
 function concepts(){
