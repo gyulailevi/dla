@@ -254,7 +254,7 @@ function interactiveModels(){
  return '<section class="section">'+section('Interaktív modellek','')+resourceCards([
   {category:'01 / Módszer',title:'Parametrikus tervezés ↗',url:'./parametrikus-modszer.html',detail:'A modell egy szabadformájú héjszerkezet és egy nyeregtetős épület példáján mutatja be, hogyan hat a fesztáv és a szerkezeti kiosztás változása a geometriára.'},
   {category:'02 / Stílus',title:'Parametricizmus ↗',url:'./parametricizmus.html',detail:'Az attraktor helyzetével együtt változik az épületek alaprajzi kontúrja, magassága és a homlokzati lamellák ritmusa.'},
-  {category:'03 / Formaalakulás',title:'Kettős ív – Kulturális központ ↗',url:'./kettos-iv.html?v=2',detail:'A modell hat lépésben mutatja be a telekraszter torzulását, a kettős ívű héj kialakulását és az üveghomlokzat illeszkedését a tetőhöz.'}
+  {category:'03 / Formaalakulás',title:'Parametricista esettanulmány ↗',url:'./kettos-iv.html?v=3',detail:'A modell hat lépésben mutatja be a telekraszter torzulását, a kettős ívű héj kialakulását és az üveghomlokzat illeszkedését a tetőhöz.'}
  ])+'</section>';
 }
 function concepts(){
