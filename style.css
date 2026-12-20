@@ -415,6 +415,19 @@ legend { font-size: .875rem; font-weight: 700; }
     border-color: var(--line);
   }
   .brand { font-size: 1rem; font-weight: 600; letter-spacing: -.025em; }
+  .brand-group {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .35rem .8rem;
+  }
+  .portfolio-link {
+    color: var(--muted);
+    font-size: .875rem;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  .portfolio-link:hover { color: var(--ink); }
   #nav { align-items: center; gap: .25rem .4rem; }
   #nav .nav-link, #nav summary {
     display: block;
