@@ -42,7 +42,7 @@ const external = (text,href,style='secondary') => '<a class="button '+style+'" t
 const option = (value,title,selected) => '<option value="'+tag(value)+'"'+(selected===value?' selected':'')+'>'+tag(title)+'</option>';
 const menu = (title,name,items,value,placeholder=null) => '<label>'+tag(title)+'<select name="'+name+'">'+
   (placeholder===null?'':option('',placeholder,value))+items.map(item=>Array.isArray(item)?option(item[0],item[1],value):option(item,item,value)).join('')+'</select></label>';
-const heading = (trail,title,description,actions='') => '<header class="main-header"><div><p class="eyebrow">'+tag(trail)+'</p><h1>'+tag(title)+'</h1>'+(description?'<p>'+tag(description)+'</p>':'')+'</div><div class="actions">'+actions+'</div></header>';
+const heading = (trail,title,description,actions='') => '<header class="main-header"><div><p class="eyebrow">'+tag(trail)+'</p><h1>'+tag(title)+'</h1>'+(description?'<p>'+tag(description)+'</p>':'')+'</div>'+(actions?'<div class="actions">'+actions+'</div>':'')+'</header>';
 const section = (title,description,actions='') => '<header class="section-head"><div><h2>'+tag(title)+'</h2>'+(description?'<p>'+tag(description)+'</p>':'')+'</div><div class="actions">'+actions+'</div></header>';
 const assetHref = a => a.url;
 const isImage = a => /^(image\/(jpeg|png|webp|gif|avif))$/.test(a.mime) && !a.url?.startsWith('http');
@@ -129,11 +129,19 @@ function pair(){
 }
 function overview(){
  return `<section class="cover">
- <img src="/cover.webp?v=jag2" fetchpriority="high" alt="A Jedlik Ányos Gimnázium aulája a galéria felől">
- <h1>Parametrikus struktúrák</h1>
- <div><p>A parametrikus tervezés és a parametricizmus kettőssége a kortárs építészetben</p>
- <a href="#/eloadas/1">Előadás indítása →</a></div></section>
- <div class="credit"><span>Gyulai Levente · DLA-kutatás</span><a target="_blank" rel="noopener" href="/cover.webp?v=jag2">Jedlik Ányos Gimnázium · Palkó György ↗</a></div>
+ <div class="cover-copy">
+   <h1>Parametrikus <br>struktúrák</h1>
+   <p>A parametrikus tervezés és a parametricizmus kettőssége a kortárs építészetben</p>
+   <div class="actions">
+     <a class="button" href="#/eloadas/1">Előadás indítása</a>
+     <a class="text-link" href="#/bevezeto">Bevezető</a>
+   </div>
+ </div>
+ <figure class="cover-figure">
+   <a target="_blank" rel="noopener" href="/cover.webp?v=jag2"><img src="/cover.webp?v=jag2" width="2048" height="1364" fetchpriority="high" alt="A Jedlik Ányos Gimnázium aulája a galéria felől"></a>
+   <figcaption class="credit">Jedlik Ányos Gimnázium · Palkó György</figcaption>
+ </figure>
+ </section>
  <section class="spread paper research-intro">
    <h2>A kutatás tárgya</h2>
    <div>
@@ -162,7 +170,7 @@ function overview(){
      </div>
    </section>
  </section>
-  <nav class="chapter contents" aria-label="A kutatás fejezetei"><h2 class="contents-title">A kutatás fejezetei</h2>${chapters.map(([path,title,desc],i)=>`<a href="#/${path}"><span>0${i+1}</span><h2>${title}</h2><p>${desc}</p><span>→</span></a>`).join('')}</nav>
+  <nav class="chapter contents" aria-label="A kutatás fejezetei"><h2 class="contents-title">A kutatás fejezetei</h2>${chapters.map(([path,title,desc])=>`<a href="#/${path}"><h3>${title}</h3><p>${desc}</p></a>`).join('')}</nav>
  <section class="spread paper"><h2>Műhelyvita</h2><div><p>A két opponensi vélemény, a szerző válaszai és az értekezés kapcsolódó módosításai.</p><a class="jump" href="#/opponenciak">Opponenciák és válaszok →</a></div></section>`;
 }
 const chapters=[
@@ -520,7 +528,7 @@ function matrix() {
     ['Bizonyítás és értelmezés',p=>list(matchingProofs(p),e=>'<p>'+badge(e.status,tone(e.status))+'<br><strong>'+tag(e.title)+'</strong><br>'+tag(e.interpretation)+'</p>')],
     ['Következő lépés',p=>tag(p.nextStep)||'Nincs kijelölve']
   ];
-  return heading('Esettanulmányok','Összehasonlítás','Válaszd ki a projekteket, majd szűrd az összevetést tézis, paraméter, bizonyítási állapot vagy előrehaladás szerint.',link('Prezentáció az összevetésből','#/prezentacio?forras=osszevetes','dark'))+
+  return heading('Esettanulmányok','Összehasonlítás','A kijelölt projektek tézis, paraméter, bizonyítási állapot és előrehaladás szerint vethetők össze.',link('Prezentáció az összevetésből','#/prezentacio?forras=osszevetes','dark'))+
     filterControls()+'<section class="panel">'+section('Összevetett projektek',chosen.size?'A bejelölt projektek jelennek meg, a szűréssel együtt.':'Kijelölés nélkül minden találat megjelenik.',act('Szűrés és kijelölés törlése','clear-all','','secondary compact'))+compareControls+'</section>'+
     '<section class="section">'+(projects.length?'<div class="table-wrap"><table class="matrix"><thead><tr><th>Szempont</th>'+
     projects.map(p=>'<th scope="col"><a class="text-link" href="'+projectPath(p.id)+'">'+tag(p.title)+'</a></th>').join('')+
