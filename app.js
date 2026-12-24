@@ -42,7 +42,7 @@ const external = (text,href,style='secondary') => '<a class="button '+style+'" t
 const option = (value,title,selected) => '<option value="'+tag(value)+'"'+(selected===value?' selected':'')+'>'+tag(title)+'</option>';
 const menu = (title,name,items,value,placeholder=null) => '<label>'+tag(title)+'<select name="'+name+'">'+
   (placeholder===null?'':option('',placeholder,value))+items.map(item=>Array.isArray(item)?option(item[0],item[1],value):option(item,item,value)).join('')+'</select></label>';
-const heading = (trail,title,description,actions='') => '<header class="main-header"><div><p class="eyebrow">'+tag(trail)+'</p><h1>'+tag(title)+'</h1>'+(description?'<p>'+tag(description)+'</p>':'')+'</div>'+(actions?'<div class="actions">'+actions+'</div>':'')+'</header>';
+const heading = (trail,title,description,actions='') => '<header class="main-header"><div><h1>'+tag(title)+'</h1>'+(trail && !/^0[1-5] \/ 05$/.test(trail)?'<p class="header-context">'+tag(trail)+'</p>':'')+(description?'<p>'+tag(description)+'</p>':'')+'</div>'+(actions?'<div class="actions">'+actions+'</div>':'')+'</header>';
 const section = (title,description,actions='') => '<header class="section-head"><div><h2>'+tag(title)+'</h2>'+(description?'<p>'+tag(description)+'</p>':'')+'</div><div class="actions">'+actions+'</div></header>';
 const assetHref = a => a.url;
 const isImage = a => /^(image\/(jpeg|png|webp|gif|avif))$/.test(a.mime) && !a.url?.startsWith('http');
@@ -84,9 +84,13 @@ function literatureView() {
     'Az értekezés válogatott forrásai és szerepük a kutatásban.') + groups;
 }
 
+function compareLink() { return '<a class="compare-link" href="#/osszevetes"'+(route==='osszevetes'?' aria-current="page"':'')+'>Összevetés ('+chosen.size+')</a>'; }
 function drawNav() {
   const navLink = (path,title,current) => '<a class="nav-link" href="'+path+'"'+(current?' aria-current="page"':'')+'>'+tag(title)+'</a>';
-  nav.innerHTML=[['','Áttekintés'],...chapters,['eloadas/1','Előadás'],routes[3],literatureRoute].map(([path,title])=>navLink('#/'+path,title,(route==='eloadas' && path==='eloadas/1') || route===path)).join('')+'<details><summary>Továbbiak</summary><div>'+routes.slice(4).map(([path,title])=>navLink('#/'+path,title,route===path)).join('')+'</div></details>';
+  const primary=[['','Áttekintés'],...chapters,['projektek','Projektek']];
+  const extras=[['eloadas/1','Fejezetenkénti előadás'],routes[3],literatureRoute,...routes.slice(5).map(([p,t])=>[p,p==='prezentacio'?'Tézis- és projektprezentáció':t])];
+  const render=([path,title])=>navLink('#/'+path,title,(route==='eloadas' && path==='eloadas/1') || route===path);
+  nav.innerHTML='<div class="nav-primary">'+primary.map(render).join('')+'</div><div class="nav-utilities">'+compareLink()+'<details><summary>Kiegészítők</summary><div>'+extras.filter(([p])=>p!=='osszevetes').map(render).join('')+'</div></details></div>';
 }
 
 function thesisRows() {
@@ -132,9 +136,11 @@ function overview(){
  <div class="cover-copy">
    <h1>Parametrikus <br>struktúrák</h1>
    <p>A parametrikus tervezés és a parametricizmus kettőssége a kortárs építészetben</p>
+   <p class="cover-argument">A kutatási probléma a parametrikus módszertan és a stiláris program összemosódása.</p>
+   <p class="cover-argument">A saját eredményem nem a fogalmi különbség felismerése, hanem az ennek gyakorlati vizsgálatára kidolgozott módszer.</p>
    <div class="actions">
-     <a class="button" href="#/eloadas/1">Előadás indítása</a>
-     <a class="text-link" href="#/bevezeto">Bevezető</a>
+     <a class="button" href="#/bevezeto">Bevezető</a>
+     <a class="text-link" href="#/eloadas/1">Fejezetenkénti előadás</a>
    </div>
  </div>
  <figure class="cover-figure">
@@ -203,7 +209,7 @@ function lectureView() {
   const jump = (offset, label) => link(label, '#/eloadas/' + slideStarts[index+offset]);
   return `<nav class="lecture-controls" aria-label="Előadás fejezetei">
     <a href="#/${chapter[0]}">Vissza a fejezethez</a>
-    <span>${tag(chapter[1])} · ${index+1} / ${chapters.length}</span>
+    <span aria-live="polite">${tag(chapter[1])} · ${index+1} / ${chapters.length}</span>
     <div>${index>0 ? jump(-1,'← Előző') : ''}
       ${index<chapters.length-1 ? jump(1,'Következő →') : link('Befejezés','#/'+chapter[0])}</div>
   </nav>`+chapterViews[index]();
@@ -216,7 +222,7 @@ function modellingExamples() {
   ];
   return `<div class="deck-comparison">
     <section><h3>Procedurális modellezés</h3><ol class="model-steps">
-      ${steps.map(([file,label]) => '<li><img src="/deck-'+file+'.webp" loading="lazy" alt="">'+label+'</li>').join('')}
+      ${steps.map(([file,label]) => '<li><img src="/deck-'+file+'.webp" loading="lazy" alt="'+tag(label==='Kiinduló geometria'?'A kiinduló geometriai elem':label==='Sokszorosítás (Cloner)'?'A geometriai elem ismétlődése':label==='Transzformáció (Effector)'?'Az ismételt elemek transzformációja':'A létrehozott geometria deformálása')+'">'+label+'</li>').join('')}
     </ol></section>
     <section><h3>Építészeti relációs modellalkotás</h3>
       <dl class="reading-list">
@@ -239,7 +245,7 @@ function architectureExamples() {
       <ul class="example-sources">${sources.map(source => '<li>'+reference(source)+'</li>').join('')}</ul></div>
   </article>`;
 
-  return `<section class="intro-comparisons" id="epiteszeti-peldak"><h2>Építészeti példák</h2>
+  return `<section class="intro-comparisons" id="epiteszeti-peldak"><h2>Építészeti példák</h2><p class="example-note">A módszer és a stiláris program egy projekten belül is érvényesülhet. Szerepük a tervezési folyamat elemzésével különíthető el.</p>
     ${exampleGroups.map(({category, pairs}) => `<section class="intro-comparison">
       <h3>${tag(category)}</h3>
       ${pairs.map(({title, method, style}) => `<section class="example-category">
@@ -252,18 +258,21 @@ function architectureExamples() {
 }
 
 function guideView(){
- return chapterHead(0,'A kutatás kiindulópontja az építészeti forma és az azt létrehozó tervezési folyamat kapcsolata. A négy esettanulmány elemzését három hipotézis vezeti.',link('Építészeti példák ↓','#/bevezeto?peldak'))+
+ return chapterHead(0,'A kutatás kiindulópontja az építészeti forma és az azt létrehozó tervezési folyamat kapcsolata. A négy esettanulmány elemzését három hipotézis vezeti.',act('Építészeti példák ↓','jump-section','epiteszeti-peldak'))+
  topic('Kiinduló hipotézisek','1. A parametrikus tervezés és a parametricizmus szerepe a tervezési döntések alapján elkülöníthető.','2. A parametrikus módszer eltérő stiláris célok megvalósítására is alkalmas.','3. A módszer lehetőséget ad a hely fizikai, történeti és kulturális adottságainak építészeti értelmezésére.')+
  topic('Módszer és stílus','A <strong>parametrikus tervezés</strong> a geometriai elemeket változókkal és a közöttük meghatározott kapcsolatokkal írja le.','A <strong>parametricizmus</strong> Patrik Schumacher építészeti programja. Formai és térszervezési elvei közé tartozik a folytonosság és a fokozatos átmenet.','A módszer és a stiláris program egy projekten belül is érvényesülhet. Szerepük a tervezési folyamat elemzésével különíthető el.')+
  architectureExamples()+
  topic('A kutatás önálló hozzájárulása','A szakirodalomban ismert fogalmi különbséget a kutatás konkrét terveken vizsgálja. Az erre kidolgozott stílusteszt öt jegyet elemez. Ezek a felületek folytonossága, a fokozatos változás, a mezőszerű térszervezés, a rendszerek összehangolása és a jelentéshordozó forma.','Az elemzés minden jegynél elkülöníti a modellben rögzített összefüggések és az előzetes formai döntések szerepét. A kettő együttesen is alakíthatja az eredményt. A modell szabályait is a tervező határozza meg.');
 }
 function interactiveModels(){
- return '<section class="section">'+section('Interaktív modellek','')+resourceCards([
-  {category:'01 / Módszer',title:'Parametrikus tervezés ↗',url:'./parametrikus-modszer.html',detail:'A modell egy szabadformájú héjszerkezet és egy nyeregtetős épület példáján mutatja be, hogyan hat a fesztáv és a szerkezeti kiosztás változása a geometriára.'},
-  {category:'02 / Stílus',title:'Parametricizmus ↗',url:'./parametricizmus.html',detail:'Az attraktor helyzetével együtt változik az épületek alaprajzi kontúrja, magassága és a homlokzati lamellák ritmusa.'},
-  {category:'03 / Formaalakulás',title:'Parametricista esettanulmány ↗',url:'./kettos-iv.html?v=3',detail:'A modell hat lépésben mutatja be a telekraszter torzulását, a kettős ívű héj kialakulását és az üveghomlokzat illeszkedését a tetőhöz.'}
+ return '<section class="section">'+section('Interaktív modellek','')+modelCards([
+  {image:'deck-hejmodell.webp',category:'Módszer',title:'Parametrikus tervezés ↗',url:'./parametrikus-modszer.html?v=4',detail:'A modell egy szabadformájú héjszerkezet és egy nyeregtetős épület példáján mutatja be, hogyan hat a fesztáv és a szerkezeti kiosztás változása a geometriára.'},
+  {image:'deck-galaxy-telepites.webp',category:'Stílus',title:'Parametricizmus ↗',url:'./parametricizmus.html?v=4',detail:'Az attraktor helyzetével együtt változik az épületek alaprajzi kontúrja, magassága és a homlokzati lamellák ritmusa.'},
+  {image:'deck-beeah.webp',category:'Formaalakulás',title:'Parametricista esettanulmány ↗',url:'./kettos-iv.html?v=4',detail:'A modell hat lépésben mutatja be a telekraszter torzulását, a kettős ívű héj kialakulását és az üveghomlokzat illeszkedését a tetőhöz.'}
  ])+'</section>';
+}
+function modelCards(resources) {
+ return '<div class="model-links">'+resources.map(a=>'<article><figure class="model-illustration"><img src="./'+tag(a.image)+'" alt="" loading="lazy"><figcaption>Kapcsolódó kutatási ábra</figcaption></figure><p class="source">'+tag(a.category)+'</p><h3><a class="text-link" href="'+tag(a.url)+'" target="_blank" rel="noopener">'+tag(a.title)+'</a></h3><p>'+tag(a.detail)+'</p></article>').join('')+'</div>';
 }
 function concepts(){
  return chapterHead(1,'A tervezési módszerek eltérő feladatokat látnak el. Egyetlen modellen belül is összekapcsolódhat a függőségek rögzítése, a geometria előállítása és a változatok értékelése.')+
@@ -320,7 +329,7 @@ function studyImages(student){
 }
 function method(){
  return chapterHead(2,'A tervezésen keresztül végzett kutatás (research by design) négy közös építészeti munkára épül. Gyulai Levente saját alkotói részesedése mindegyikben 50%.')+
- '<div class="works">'+['dbc','cmf','rev','jedlik'].map((id,i)=>`<a href="${projectPath(id)}"><img loading="lazy" src="/${id==='jedlik'?'front':id}.webp" alt="${tag(project(id).title)}"><span>${tag(project(id).title)} ↗</span><p>${['Építészeti program és domborzat','Működés és telepítés','Parti táj és kompforgalom','Tartószerkezet és közösségi tér'][i]}</p><small>${project(id).year} · ${shots[id][2]}</small></a>`).join('')+'</div>'+
+ '<div class="works">'+['dbc','cmf','rev','jedlik'].map((id,i)=>`<a href="${projectPath(id)}"><img loading="lazy" src="/${id==='jedlik'?'front':id}.webp" alt=""><span>${tag(project(id).title)} ↗</span><p>${['Építészeti program és domborzat','Működés és telepítés','Parti táj és kompforgalom','Tartószerkezet és közösségi tér'][i]}</p><small>${project(id).year} · ${shots[id][2]}</small></a>`).join('')+'</div>'+
  topic('A paraméter-térkép','A paraméter-térkép azonos szerkezetben rögzíti a négy terv feltételeit és a döntések indokait. A mérhető tényezőket M, a minőségi szempontokat K jelöli.',
  '<strong>A · Alapadatok</strong><br>Feladat, helyszín és szerzői szerep.',
  '<strong>B · Paraméterek és hierarchia</strong><br>A tervet alakító tényezők és a szerző által meghatározott fontossági sorrend.',
@@ -331,10 +340,13 @@ function method(){
  '<strong>G · Összegzés</strong><br>Az adott tervből levonható következtetések.')+
  topic('A Jedlik-aula paraméterei','Az átlós háló pontsűrűsége mérhető adat. Módosításával változik a bordák száma és távolsága. Az egyes kiosztások anyagigénye és szerkezeti teljesítménye így összevethető.','Az ívelt héj vegyes eredetű. A fesztáv mellett a téridő görbületének analógiája is alakította a felületet.')+photoGroup(['jedlik-ter','Jedlik Ányos Gimnázium · Aula, közösségi tér · Palkó György fotója']);
 }
+function thesisIndex(){
+ return '<nav class="thesis-index" aria-label="Az öt tézis">'+data.theses.map(t=>'<button type="button" data-action="jump-section" data-id="thesis-'+tag(t.id)+'"><span>'+t.number+'.</span> '+tag(t.title)+'</button>').join('')+'</nav>';
+}
 function argumentsView(){
- return chapterHead(3,'Az első négy tézis a tervezési döntések és a formai jegyek kapcsolatát vizsgálja. Az ötödik a megvalósítás során módosuló feltételekre terjeszti ki az elemzést.')+
+ return chapterHead(3,'Az első négy tézis a tervezési döntések és a formai jegyek kapcsolatát vizsgálja. Az ötödik a megvalósítás során módosuló feltételekre terjeszti ki az elemzést.')+thesisIndex()+
  data.theses.map(t=>(t.id==='t5'?topic('A Jedlik-aula tervezési folyamata','A kiinduló héjfelületre átlós háló került. A háló sűrűsége meghatározta a metszetek helyét. A metszésgörbék mentén alakultak ki a bordaprofilok.','A különböző sűrűségű kiosztások összevetése segítette a választást. Matematikai optimumot a vizsgálat nem igazolt.')+photoGroup(['jedlik-felulet-eredeti','Kiinduló héjfelület'],['jedlik-metszet-eredeti','A héj szeletelése'],['jedlik-bordazat-szines','A szerkesztett bordázat'])+pair():'')+
- topic(t.number+'. tézis<br>'+tag(t.title),tag(t.summary),[
+ '<div class="thesis-target" id="thesis-'+tag(t.id)+'"></div>'+topic(t.number+'. tézis<br>'+tag(t.title),tag(t.summary),[
  'A kórház és a kutatóközpont több formai jegye a tervezési feltételekből vezethető le. A 2017-es Tabán-kísérlet kiindulópontja ezzel szemben tudatos parametricista szándék volt.',
  'A négy terv 18 elsődleges paraméteréből 15 mérhető. Ez az arány a szempontok számát mutatja. A formaalakító hatásuk nagyságára ebből nem lehet következtetni.',
  'A kutatóközpont raszterét az utcahálózat geometriája alakította. A révnél Dianóczky János héjszerkezeteinek újraértelmezése a héjtípus és az anyagok kiválasztását befolyásolta.',
@@ -425,7 +437,7 @@ function thesisView(t) {
   const guide=thesisGuide[t.id];
   const projects=activeProjects(t);
   const records=projects.flatMap(p=>p.evidence.filter(e=>e.thesisId===t.id).map(e=>({p,e})));
-  return heading(t.number+'. tézis',t.title,t.summary,link('Prezentáció','#/prezentacio?tezis='+t.id,'dark'))+
+  return heading(t.number+'. tézis',t.title,t.summary,link('Tézisprezentáció','#/prezentacio?tezis='+t.id,'dark'))+
     (t.id==='t5'?pair():thesisPhotos(t.number))+
     '<section class="panel reading-panel">'+section('Építészeti példa','')+
       '<p>'+tag(guide.example)+'</p><h3>A vizsgálat eredménye</h3><p>'+tag(guide.finding)+'</p>'+sourceText(guide.source)+
@@ -459,7 +471,7 @@ function projectView(p) {
   const related=p.thesisIds.map(thesis).filter(Boolean);
   const materials=data.assets.filter(a=>a.project_id===p.id && !a.primary_document);
   const guide=projectGuide[p.id];
-  return heading('Építészeti esettanulmány',p.title,p.summary,link('Prezentáció','#/prezentacio?projekt='+p.id,'dark'))+
+  return heading('Építészeti esettanulmány',p.title,p.summary,link('Projektprezentáció','#/prezentacio?projekt='+p.id,'dark'))+
     (projectDocuments(p.id).length?'<section class="project-documents"><h2>Projektanyagok</h2>'+projectDocumentLinks(p.id)+'</section>':'')+
     '<div class="grid-detail"><div>'+
     (p.image?'<figure class="detail-photo"><img src="'+tag(p.image)+'" alt="'+tag(p.title)+'"></figure>':'')+
@@ -469,7 +481,7 @@ function projectView(p) {
       (guide[2]?'<dt>A dokumentáció értékelése</dt><dd>'+tag(guide[2])+'</dd>':'')+'</dl></section>':'')+
     '<section class="panel">'+section('Kapcsolódó tézisek','Teljes szöveg és projekthez tartozó alátámasztás.')+
     related.map(t=>'<article class="evidence"><h3><a class="text-link" href="'+thesisPath(t.id)+'">'+tag(label(t))+'</a></h3>'+
-      '<blockquote class="quote">'+tag(t.text)+'</blockquote>'+sourceText(t.source)+
+      '<details class="thesis-full"><summary>Teljes tézisszöveg</summary><blockquote class="quote">'+tag(t.text)+'</blockquote>'+sourceText(t.source)+'</details>'+
       (p.evidence.some(e=>e.thesisId===t.id)?p.evidence.filter(e=>e.thesisId===t.id).map(e=>proofBlock(p,e)).join(''):empty('A tézishez ebben a projektben még nincs bizonyítás rögzítve.'))+'</article>').join('')+'</section>'+
     '<section class="section">'+section('Paramétertérkép','A vizsgálati pontok hierarchiája és szerepe a tervezésben.')+pointsTable(p.points)+'</section>'+
     '<section class="section">'+section('Tervanyag és források','')+
@@ -477,9 +489,9 @@ function projectView(p) {
     '</div><aside><section class="panel"><h3>Projektadatok</h3><dl class="info"><dt>Projektstátusz</dt><dd>'+tag(p.status||'Nincs megadva')+'</dd>'+
     '<dt>Kutatási előrehaladás</dt><dd>'+tag(p.progress)+'</dd><dt>Hely és év</dt><dd>'+tag([p.place,p.year].filter(Boolean).join(' · ')||'Nincs megadva')+
     '</dd><dt>Kézirati hely</dt><dd>'+tag(p.source||'Nincs rögzítve')+'</dd></dl>'+
-    '<div class="actions">'+act(chosen.has(p.id)?'Kivétel az összevetésből':'Hozzáadás az összevetéshez','toggle-compare',p.id,'secondary compact')+'</div></section>'+
+    '<div class="actions">'+act(chosen.has(p.id)?'Kivétel az összevetésből':'Hozzáadás az összevetéshez','toggle-compare',p.id,'secondary compact')+compareLink()+'</div></section>'+
     '<section class="panel"><h3>Megjegyzések</h3><p class="summary-text">'+tag(p.notes||'Nincs rögzített megjegyzés.')+'</p></section>'+
-    '<section class="panel"><h3>Következő lépések</h3><p class="summary-text">'+tag(p.nextStep||'Nincs kijelölt következő lépés.')+'</p></section></aside></div>';
+    '<section class="panel"><a class="text-link" href="#/kutatas">Kutatási feladatok →</a></section></aside></div>';
 }
 
 function filterControls() {
@@ -633,6 +645,8 @@ function draw() {
   const step=(i,prev)=>'<a href="#/'+items[i][0]+'">'+(prev?'← ':'')+items[i][1]+(prev?'':' →')+'</a>';
   const pager=n<0?'':detail?'<nav class="pager">'+step(n+1,true)+step(n+2,false)+'</nav>':'<nav class="pager">'+step(n,true)+step(n+2,false)+'</nav>';
   main.innerHTML=(views[route]||overview)().replace(/(src|href)="\/(cover|jedlik|jedlik-concept|cmf|rev|dbc)\.webp"/g,'$1="/$2.webp?v=8"').replace(/(src|href)="\/(?!\/)/g,'$1="./')+pager+(!presentation.playing && route !== 'eloadas'?'<footer><a href="#/">Parametrikus struktúrák ↑</a><a href="#/anyagok">Források és anyagok →</a></footer>':'');
+  const pageTitle=main.querySelector('h1')?.textContent?.trim().replace(/\s+/g,' ');
+  document.title=route && pageTitle ? pageTitle+' · Gyulai Levente DLA' : researchTitle+' – '+researchSubtitle;
 }
 function navigate() {
   const [path,query]=location.hash.slice(1).split('?');
@@ -685,6 +699,7 @@ main.addEventListener('change',event=>{
     if (target.checked) chosen.add(target.dataset.compare);
     else chosen.delete(target.dataset.compare);
     if (route==='osszevetes') draw();
+    else { drawNav(); notify(chosen.size+' projekt az összevetésben.'); }
     return;
   }
   if (surface==='filters') filter[target.name]=target.value;
@@ -698,6 +713,7 @@ document.addEventListener('click',async event=>{
   const button=event.target.closest('button[data-action]');
   if (!button||!data) return;
   const action=button.dataset.action, id=button.dataset.id;
+  if (action==='jump-section') { const section=document.getElementById(id); if(section){ section.scrollIntoView({block:'start'}); const target=section.querySelector('h2')||section.nextElementSibling?.querySelector('h2')||section; target.tabIndex=-1; target.focus({preventScroll:true}); } return; }
   if (action==='clear-filters'||action==='clear-all') {
     filter={};
     if (action==='clear-all') chosen.clear();
@@ -748,3 +764,4 @@ try {
 } catch (error) {
   main.innerHTML=heading('DLA kutatótér','Nem sikerült betölteni az anyagot',error.message)+link('Újrapróbálás','./');
 }
+

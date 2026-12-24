@@ -1,21 +1,21 @@
-<!doctype html><html lang="hu"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Parametricizmus</title>
+<!doctype html><html lang="hu"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Parametricizmus · Gyulai Levente DLA</title><link rel="stylesheet" href="./fonts.css?v=geist">
 <style>
-*{box-sizing:border-box}body{margin:0;color:#282f2a;font:13px Arial;background:#f8f8f6}header,footer{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd}strong{font-size:23px;letter-spacing:-1px}small,h3{font-size:10px;letter-spacing:1px;color:#627069;text-transform:uppercase}main{display:grid;grid-template-columns:1fr 270px}article{height:calc(100vh - 130px);min-height:580px;position:sticky;top:0}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}aside,footer{background:white;border:1px solid #ddd}aside{padding:6px 18px 15px}label{display:block;font-size:12px;margin:9px 0}output{float:right}input{accent-color:#303932}input[type=range]{width:100%;display:block;height:10px;margin:6px 0}nav,section{position:absolute;left:15px;right:10px;top:15px}section{top:auto;bottom:15px}button{background:white;border:1px solid #ccc;padding:8px;font-size:11px;border-radius:4px;cursor:pointer;margin:2px}button:hover,.on{background:#26312c;color:white}p{color:#69736c;font-size:11px}i{display:inline-block;width:90px;height:6px;background:linear-gradient(90deg,#dae6de,#e5cead,#c65c3e)}@media(max-width:720px){main{display:block}article{min-height:420px;height:60vh;position:relative}header small{display:none}footer{flex-wrap:wrap;gap:10px}}
-</style>
-<header><strong>Parametricizmus</strong><small>Gyulai Levente / DLA 02</small></header>
-<main><article><canvas></canvas><nav></nav><section><p><i></i> &nbsp; Vörös pont · mozgatható attraktor</p><button id="minus">−</button><button id="plus">+</button><button id="home">Alapnézet</button><button id="spin">↻ Forgatás</button></section></article>
-<aside><div></div><button id="play" class="on">▶ Animáció</button><button id="reset">Visszaállítás</button><button id="variant">Új telepítési változat</button></aside></main><footer></footer>
+*{box-sizing:border-box}body{margin:0;color:#282f2a;font:14px Geist,"Helvetica Neue",Arial,sans-serif;background:#f8f8f6}header,footer{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ddd}strong{font-size:23px;letter-spacing:-1px}small,h3{font-size:12px;letter-spacing:1px;color:#627069;text-transform:uppercase}main{display:grid;grid-template-columns:1fr 270px}article{height:calc(100vh - 130px);min-height:580px;position:sticky;top:0}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}aside,footer{background:white;border:1px solid #ddd}aside{padding:6px 18px 15px}label{display:block;font-size:12px;margin:9px 0}output{float:right}input{accent-color:#303932}input[type=range]{width:100%;display:block;height:10px;margin:6px 0}nav,section{position:absolute;left:15px;right:10px;top:15px}section{top:auto;bottom:15px}button{background:white;border:1px solid #ccc;padding:8px;font-size:13px;border-radius:4px;cursor:pointer;margin:2px}button:hover,.on{background:#26312c;color:white}p{color:#69736c;font-size:13px}i{display:inline-block;width:90px;height:6px;background:linear-gradient(90deg,#dae6de,#e5cead,#c65c3e)}@media(max-width:720px){main{display:block}article{min-height:420px;height:60vh;position:relative}header small{display:none}footer{flex-wrap:wrap;gap:10px}}
+</style><link rel="stylesheet" href="./model-ui.css?v=1">
+<header><h1>Parametricizmus</h1><small>Gyulai Levente / DLA 02</small><a class="model-back" href="./#/fogalmak">← Alapfogalmak</a></header>
+<main><article><canvas tabindex="0" role="img" aria-label="Parametricista telepítési és épülettömegmodell" aria-describedby="canvas-help"></canvas><nav></nav><section><p id="canvas-help"><i aria-hidden="true"></i> Vörös pont · mozgatható attraktor<br>Nyílbillentyűk: forgatás; +/−: nagyítás. Az attraktor X/Y értékei a kezelőpanelen állíthatók.</p><button id="minus" aria-label="Kicsinyítés">−</button><button id="plus" aria-label="Nagyítás">+</button><button id="home">Alapnézet</button><button id="spin">↻ Forgatás</button></section></article>
+<aside><fieldset class="attractor"><legend>Attraktor helyzete</legend><label for="attractor-x">X</label><input id="attractor-x" type="number" min="-48" max="48" step="1" value="5"><label for="attractor-y">Y</label><input id="attractor-y" type="number" min="-35" max="35" step="1" value="-3"></fieldset><div id="params"></div><button id="play">▶ Animáció</button><button id="reset">Visszaállítás</button><button id="variant">Új telepítési változat</button></aside></main><footer></footer>
 <script>
 const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),{sin,cos,hypot,min,max,round,PI}=Math,T=2*PI,p={},inputs=[];
 let mode=0,A=.62,B=.59,Z=1,X=5,Y=-3,seed=71,auto=false,play=false,phase=0,dirty=true,W,H,S,mark,drag;
 function stop(){play=false;$('#play').textContent='▶ Animáció'}
 function controls(title,list){
- $('aside div').insertAdjacentHTML('beforeend','<h3>'+title+'</h3>');
+ const group=document.createElement('details');group.className='parameter-group';group.open=title.startsWith('01');const summary=document.createElement('summary');summary.textContent=title;group.append(summary);$('#params').append(group);
  for(let [k,name,v,l,h,u='%'] of list){
- let el=document.createElement('label'),a=document.createElement('input'),o=document.createElement('output');
- if(typeof v==='boolean'){a.type='checkbox';a.checked=v;el.append(a,name)}else{a.type='range';a.min=l;a.max=h;a.value=v;el.append(name,o,a)}
- $('aside div').append(el);
- function update(){p[k]=typeof v==='boolean'?a.checked:+a.value;o.textContent=p[k]+u;dirty=true}
+ let el=document.createElement('div'),lab=document.createElement('label'),a=document.createElement('input'),o=document.createElement('output');a.id='param-'+k;lab.htmlFor=a.id;lab.textContent=name;el.className='param-control';
+ if(typeof v==='boolean'){a.type='checkbox';a.checked=v;el.classList.add('check-control');el.append(a,lab)}else{a.type='range';a.min=l;a.max=h;a.value=v;o.htmlFor=a.id;el.append(lab,o,a)}
+ group.append(el);
+ function update(){p[k]=typeof v==='boolean'?a.checked:+a.value;o.textContent=p[k]+u;if(a.type==='range')a.setAttribute('aria-valuetext',p[k]+u);dirty=true}
  inputs.push(()=>{if(typeof v==='boolean')a.checked=v;else a.value=v;update()});a.oninput=()=>{if(k==='t')stop();update()};update()
  }}
 controls('01 / Telepítés',[['t','Differenciálás',67,0,100],['n','Cellák száma',18,16,55,''],['f','Telekhatár amorfitása',100,0,100],['v','Cellaméret változása',58,0,100],['s','Közterületi térköz',18,8,35],['k','Teresedések',7,1,7,'']]);
@@ -23,7 +23,7 @@ controls('02 / Építészeti karakter',[['m','Tömegkapcsolatok',32,0,100],['h',
 controls('03 / Lamellák', [['wave','Hullámzás',72,0,100],['depth','Bordamélység',62,10,110,' cm'],['contrast','Benapozási kontraszt',86,0,100],['twist','Elfordulás',38,0,65,'°']]);
 controls('04 / Megjelenítés',[['tone','Tetőfelület sötétsége',48,0,100],['lam','Homlokzati lamellák',true],['floors','Vízszintes szintvonalak',true],['glass','Üvegezett homlokzatok',true],['rim','Attikakontúr',true],['trees','Növényzet',true],['grad','Attraktorgradiens',true],['forces','Erővonalak',true],['marker','Attraktor megjelenítése',true],['grid','Alapraszter',true]]);
 controls('05 / Benapozás',[['az','Napirány · É 0° / K 90°',225,0,360,'°'],['alt','Napmagasság',32,0,90,'°']]);
-$('aside div').insertAdjacentHTML('beforeend','<p>A nap felé néző lamellák szélesebbek és sűrűbbek. Tájolási modell, vetett árnyékok nélkül.</p>');
+$('#params').insertAdjacentHTML('beforeend','<p>A nap felé néző lamellák szélesebbek és sűrűbbek. Tájolási modell, vetett árnyékok nélkül.</p>');
 function select(i){mode=i;[...$('nav').children].forEach((a,j)=>a.classList.toggle('on',i===j));dirty=true}
 ;['Épülettömegek','Helyszínrajz','Cellastruktúra','Hatásmező'].forEach((s,i)=>{let a=document.createElement('button');a.textContent=s;a.onclick=()=>select(i);$('nav').append(a)});select(0);
 const mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t),dist=(a,b)=>hypot(a[0]-b[0],a[1]-b[1]),clamp=(x,l=0,h=1)=>max(l,min(h,x));
@@ -204,7 +204,10 @@ function draw(){
  dirty=false
 }
 function resize(){let r=c.getBoundingClientRect();W=r.width;H=r.height;let d=min(devicePixelRatio||1,2);c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0);dirty=true}
-function home(){A=.62;B=.59;Z=1;auto=false;$('#spin').classList.remove('on');select(0)}
+function syncAttractor(){if(document.activeElement!==$('#attractor-x'))$('#attractor-x').value=Math.round(X);if(document.activeElement!==$('#attractor-y'))$('#attractor-y').value=Math.round(Y)}
+ for(const axis of ['x','y'])$('#attractor-'+axis).addEventListener('change',e=>{stop();const el=e.target;let value=Number(el.value);if(!Number.isFinite(value))value=0;value=clamp(value,+el.min,+el.max);if(axis==='x')X=value;else Y=value;el.value=value;dirty=true;});
+ c.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','=','Home'].includes(e.key))return;e.preventDefault();auto=false;$('#spin').classList.remove('on');if(e.key==='Home')home();else if(e.key==='+'||e.key==='=')magnify(1.15);else if(e.key==='-')magnify(.87);else if(!mode){A+=(e.key==='ArrowRight'?.12:e.key==='ArrowLeft'?-.12:0);B=clamp(B+(e.key==='ArrowDown'?.12:e.key==='ArrowUp'?-.12:0),.17,PI/2);dirty=true;}});
+ function home(){A=.62;B=.59;Z=1;auto=false;$('#spin').classList.remove('on');select(0)}
 $('#home').onclick=home;$('#spin').onclick=()=>{select(0);auto=!auto;$('#spin').classList.toggle('on',auto)};
 $('#variant').onclick=()=>{stop();seed+=137;dirty=true};
 $('#reset').onclick=()=>{stop();home();X=5;Y=-3;seed=71;inputs.forEach(f=>f())};
@@ -216,6 +219,7 @@ c.onpointerdown=e=>{let move=p.marker&&dist([e.offsetX,e.offsetY],mark)<24;drag=
 c.onpointermove=e=>{if(!drag)return;let x=e.clientX-drag.x,y=e.clientY-drag.y;if(drag.move){let a=mode?0:A,u=x/drag.S,v=y/(drag.S*(mode?1:sin(B)));X=clamp(drag.X+u*cos(a)+v*sin(a),-48,48);Y=clamp(drag.Y-u*sin(a)+v*cos(a),-35,35)}else if(!mode){A+=x*.009;B=clamp(B+y*.007,.17,PI/2);drag.x=e.clientX;drag.y=e.clientY}dirty=true};
 c.onpointerup=c.onpointercancel=()=>drag=null;
 let last=0;
-function frame(now){let dt=min(.08,(now-last)/1000);last=now;if(auto){A+=dt*.23;dirty=true}if(play){phase+=dt;X=23*sin(phase*.31);Y=15*cos(phase*.37);dirty=true}if(dirty&&W&&H)draw();requestAnimationFrame(frame)}
+function frame(now){let dt=min(.08,(now-last)/1000);last=now;if(auto){A+=dt*.23;dirty=true}if(play){phase+=dt;X=23*sin(phase*.31);Y=15*cos(phase*.37);dirty=true}if(dirty&&W&&H){syncAttractor();draw();}requestAnimationFrame(frame)}
 resize();window.addEventListener('resize',resize);if(window.ResizeObserver)new ResizeObserver(resize).observe($('article'));requestAnimationFrame(frame);
-</script></html>
+</script><script src="./model-ui.js?v=1"></script></html>
+

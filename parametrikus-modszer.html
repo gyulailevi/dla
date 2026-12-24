@@ -3,30 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parametrikus tervezés · Gyulai Levente DLA</title>
+<link rel="stylesheet" href="./fonts.css?v=geist">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f8f8f6;color:#242625;font:13px Inter,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:#f8f8f6;color:#242625;font:14px Geist,"Helvetica Neue",Arial,sans-serif}
 button,input,select{font:inherit}
 button,select{cursor:pointer}
 header{padding:21px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 h1{font-size:21px;font-weight:550;letter-spacing:-.7px;margin:0 0 6px}
-.micro{font-size:10px;letter-spacing:1.15px;text-transform:uppercase;color:#777b78}
-.signature{text-align:right;font-size:10px;line-height:1.7;color:#777}
+.micro{font-size:12px;letter-spacing:1.15px;text-transform:uppercase;color:#777b78}
+.signature{text-align:right;font-size:12px;line-height:1.7;color:#777}
 nav{display:flex;padding:0 24px;gap:28px;border-bottom:1px solid #d5d7d4}
 nav button{padding:13px 0;border:0;border-bottom:2px solid transparent;background:none;color:#858985;border-radius:0;font-size:12px}
 nav button.active{border-bottom-color:#222;color:#202322;font-weight:600}
-nav button span{font-size:10px;margin-right:8px;color:#919591}
+nav button span{font-size:12px;margin-right:8px;color:#919591}
 main{display:grid;grid-template-columns:minmax(0,1fr) 255px}
 #stage{min-height:570px;position:relative;overflow:hidden;background:#f7f8f6}
 canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
 canvas:active{cursor:grabbing}
-button,select{background:white;border:1px solid #d6d9d6;border-radius:3px;padding:8px 10px;color:#363936;font-size:11px}
+button,select{background:white;border:1px solid #d6d9d6;border-radius:3px;padding:8px 10px;color:#363936;font-size:13px}
 button:hover{border-color:#777}
 .toolbar{position:absolute;top:17px;left:18px;display:flex;gap:4px;flex-wrap:wrap;right:12px}
 .toolbar button.active,.primary{background:#282c2a;color:#fff;border-color:#282c2a}
 aside{background:white;border-left:1px solid #daddda;padding:21px 19px}
 .section{font-size:12px;font-weight:600;margin-bottom:18px;display:flex;gap:10px}
-.section span{color:#999;font-size:10px}
+.section span{color:#999;font-size:12px}
 .group{margin-bottom:17px}
 .row{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:8px;gap:5px}
 output{font-variant-numeric:tabular-nums;font-weight:550;color:#282b29}
@@ -39,19 +41,19 @@ select{width:100%;margin-bottom:13px}
 input[type=checkbox]{accent-color:#272b28;margin:0}
 .actions{display:flex;gap:6px;margin-top:18px}
 .actions button{flex:1;padding:11px 3px}
-.legend{position:absolute;bottom:18px;left:19px;color:#858985;font-size:10px;line-height:1.7;pointer-events:none}
+.legend{position:absolute;bottom:18px;left:19px;color:#858985;font-size:12px;line-height:1.7;pointer-events:none}
 .camera{position:absolute;bottom:18px;right:17px;display:flex;gap:4px}
 .camera button{padding:7px 9px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #daddda}
 .stat{padding:18px 20px;border-right:1px solid #e2e4e2}
 .stat:last-child{border:0}
 .stat b{display:block;font-size:22px;letter-spacing:-.6px;font-weight:500;margin-top:7px;font-variant-numeric:tabular-nums}
-.stat .micro{font-size:9px;letter-spacing:.7px}
+.stat .micro{font-size:12px;letter-spacing:.7px}
 footer{padding:18px 23px;border-top:1px solid #dedfdd;display:flex;gap:20px;align-items:flex-start;color:#676d68;font-size:12px;line-height:1.65}
 footer strong{white-space:nowrap;color:#242825;font-weight:550}
-#status{position:absolute;top:62px;left:19px;font-size:10px;color:#656c67;letter-spacing:1px;pointer-events:none}
-#formula{position:absolute;top:85px;left:19px;color:#777d78;font-size:10px;pointer-events:none}
-.note{font-size:10px;color:#8b908c;line-height:1.5;margin-top:12px}
+#status{position:absolute;top:62px;left:19px;font-size:12px;color:#656c67;letter-spacing:1px;pointer-events:none}
+#formula{position:absolute;top:85px;left:19px;color:#777d78;font-size:12px;pointer-events:none}
+.note{font-size:12px;color:#8b908c;line-height:1.5;margin-top:12px}
 @media(max-width:720px){
 main{grid-template-columns:1fr}
 #stage{min-height:390px;height:53vh}
@@ -61,28 +63,28 @@ aside{border-left:0;border-top:1px solid #ddd}
 header{padding:17px}
 h1{font-size:18px}
 nav{padding:0 17px;gap:18px}
-nav button{font-size:11px;text-align:left}
+nav button{font-size:13px;text-align:left}
 .stat{padding:13px 9px}
 .stat b{font-size:17px}
-.stat .micro{font-size:8px;letter-spacing:0}
+.stat .micro{font-size:12px;letter-spacing:0}
 footer{flex-direction:column;gap:4px}
-.legend{font-size:9px}
+.legend{font-size:12px}
 .toolbar{left:10px}
 }
-</style>
+</style><link rel="stylesheet" href="./model-ui.css?v=1">
 </head>
 <body>
 <header>
 <div><h1>Parametrikus tervezés</h1><div class="micro">Geometria és szerkezeti összefüggések</div></div>
 <div class="signature">GYULAI LEVENTE<br>DLA / INTERAKTÍV MODELL</div>
-</header>
+<a class="model-back" href="./#/fogalmak">← Alapfogalmak</a></header>
 <nav>
 <button class="active" data-model="shell"><span>01</span>Szabadformájú héjszerkezet</button>
 <button data-model="house"><span>02</span>Ortogonális épület</button>
 </nav>
 <main>
 <div id="stage">
-<canvas id="canvas"></canvas>
+<canvas id="canvas" tabindex="0" role="img" aria-label="Forgatható geometriai és szerkezeti modell" aria-describedby="canvas-help explain"></canvas>
 <div class="toolbar">
 <button data-view="both" class="active">Héjalás + váz</button>
 <button data-view="wire">Szerkezet</button>
@@ -91,10 +93,10 @@ footer{flex-direction:column;gap:4px}
 </div>
 <div id="status"></div>
 <div id="formula"></div>
-<div class="legend">Húzás · térbeli forgatás<br>Görgő · nagyítás és kicsinyítés</div>
+<div class="legend" id="canvas-help">Húzás vagy nyílbillentyűk · forgatás<br>Görgő vagy +/− · nagyítás és kicsinyítés</div>
 <div class="camera">
-<button id="minus">−</button>
-<button id="plus">+</button>
+<button id="minus" aria-label="Kicsinyítés">−</button>
+<button id="plus" aria-label="Nagyítás">+</button>
 <button id="top">Felülnézet</button>
 <button id="home">Alapnézet</button>
 </div>
@@ -103,11 +105,11 @@ footer{flex-direction:column;gap:4px}
 <div class="section"><span>01</span>Geometriai paraméterek</div>
 <div id="geo" class="controls"></div>
 <hr>
-<div class="section"><span>02</span>Szerkezeti paraméterek</div>
+<details class="parameter-group" open><summary>Szerkezeti paraméterek</summary>
 <div id="structure" class="controls"></div>
-<div id="options"></div>
+<div id="options"></div></details>
 <hr>
-<div class="section"><span>03</span>Megjelenítés</div>
+<details class="parameter-group"><summary>Megjelenítés</summary>
 <div class="group">
 <div class="row"><label for="alpha">Héjalás átlátszósága</label><output id="alphaOut">82%</output></div>
 <input type="range" id="alpha" min="0" max="100" value="82">
@@ -115,7 +117,7 @@ footer{flex-direction:column;gap:4px}
 <label class="check"><input id="nodes" type="checkbox">Csomópontok</label>
 <label class="check"><input id="ground" type="checkbox" checked>Alapsík és raszter</label>
 <label class="check"><input id="dimensions" type="checkbox">Befoglaló méretek</label>
-<div class="actions">
+</details><div class="actions">
 <button class="primary" id="play">▶ Animáció</button>
 <button id="reset">Visszaállítás</button>
 </div>
@@ -163,7 +165,7 @@ function slider(id,min,max,val){
 function set(d,v){
  const [id,label,min,max,step,init,unit]=d;
  const value=+Math.max(min,Math.min(max,Math.round(v/step)*step)).toFixed(3);
- p[id]=value;$(id).value=value;$('o'+id).textContent=fmt(value)+unit;
+ p[id]=value;$(id).value=value;$('o'+id).textContent=fmt(value)+unit;$(id).setAttribute('aria-valuetext',fmt(value)+unit);
  slider(id,min,max,value);
 }
 function controls(reset=false){
@@ -180,8 +182,8 @@ function controls(reset=false){
   $(id).oninput=()=>{stop();set(d,+$(id).value);build()};
  });
  $('options').innerHTML=model==='shell'?
- '<div class="row">Háló típusa</div><select id="type"><option value="quad">Négyszögű háló</option><option value="tri">Háromszögelt háló</option><option value="cross">Keresztmerevítés</option></select>':
- '<div class="row">Fedélszerkezet</div><select id="type"><option value="collar">Szarufás, fogópárral</option><option value="truss">Rácsos tartós fedélszék</option><option value="simple">Egyszerű szarufás</option></select>';
+ '<div class="row"><label for="type">Háló típusa</label></div><select id="type"><option value="quad">Négyszögű háló</option><option value="tri">Háromszögelt háló</option><option value="cross">Keresztmerevítés</option></select>':
+ '<div class="row"><label for="type">Fedélszerkezet</label></div><select id="type"><option value="collar">Szarufás, fogópárral</option><option value="truss">Rácsos tartós fedélszék</option><option value="simple">Egyszerű szarufás</option></select>';
  if(previous.type)$('type').value=previous.type;
  $('type').onchange=()=>{stop();build()};
  $('explain').textContent=model==='shell'?
@@ -396,7 +398,7 @@ document.querySelectorAll('[data-view]').forEach(btn=>btn.onclick=()=>{
  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b===btn));dirty=true;
 });
 $('alpha').oninput=()=>{
- $('alphaOut').textContent=$('alpha').value+'%';
+ $('alphaOut').textContent=$('alpha').value+'%';$('alpha').setAttribute('aria-valuetext',$('alphaOut').textContent);
  slider('alpha',0,100,+$('alpha').value);dirty=true;
 };
 $('alpha').oninput();
@@ -418,7 +420,15 @@ $('home').onclick=home;
 $('top').onclick=()=>{home();yaw=0;pitch=Math.PI/2;dirty=true};
 $('plus').onclick=()=>{zoom=Math.min(3,zoom*1.15);dirty=true};
 $('minus').onclick=()=>{zoom=Math.max(.35,zoom/1.15);dirty=true};
-let drag=null;
+c.addEventListener('keydown',e=>{
+    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','-','=', 'Home'].includes(e.key))return;
+    e.preventDefault(); auto=false;$('rotate').classList.remove('active');
+    if(e.key==='Home')home();
+    else if(e.key==='+'||e.key==='=')$('plus').click();
+    else if(e.key==='-')$('minus').click();
+    else {yaw+=(e.key==='ArrowRight'?.12:e.key==='ArrowLeft'?-.12:0);pitch=Math.max(-.1,Math.min(Math.PI/2,pitch+(e.key==='ArrowDown'?.12:e.key==='ArrowUp'?-.12:0)));dirty=true;}
+  });
+  let drag=null;
 c.onpointerdown=e=>{
  drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId);
  auto=false;$('rotate').classList.remove('active');
@@ -459,6 +469,6 @@ function frame(now){
  requestAnimationFrame(frame);
 }
 controls();resize();requestAnimationFrame(frame);
-</script>
+</script><script src="./model-ui.js?v=1"></script>
 </body>
 </html>
